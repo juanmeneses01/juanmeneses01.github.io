@@ -633,6 +633,22 @@ img.fill { object-fit: contain; }
   letter-spacing: -.02em;
 }
 .post__desc { margin: 0; max-width: 62ch; }
+/* "In my words": Juan's own first-person line, set apart from the description */
+.post__note {
+  margin: 16px 0 0;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--accent);
+  max-width: 62ch;
+}
+.post__note-label {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.post__note-text { margin: 0; color: var(--text); font-style: italic; }
 
 .facts {
   margin: 20px 0 0;
@@ -815,6 +831,182 @@ img.fill { object-fit: contain; }
   .post__body { overflow: visible; padding-bottom: 40px; }
 }
 
+/* =====================================================================
+   DESIGN LAYER (Dec 2026): film grain, header glow, color backdrops in
+   the post view, frosted-glass controls. Delete this whole block (and the
+   "Color backdrop" lines in the script) to go back to the flat look.
+   ===================================================================== */
+
+/* Heading font: Unbounded Bold, stored with the site (assets/fonts, free
+   SIL Open Font License, see Unbounded-OFL.txt). Body text stays the system font. */
+@font-face {
+  font-family: "Unbounded";
+  src: url("assets/fonts/unbounded-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --display: "Unbounded", var(--sans); }
+.profile__id h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(24px, 5.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+.stats b { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+.post__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.tile__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+@media (min-width: 700px) {
+  .tile__title { font-size: 15px; }
+  .stats b { font-size: 16px; }
+}
+
+/* Film grain + glow behind the page. The body is see-through so the grain
+   (a fixed layer behind everything) shows on the background only, never on the work. */
+body { background: transparent; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap { position: relative; }
+.wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  left: 50%;
+  width: min(1200px, 140vw);
+  height: 720px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 22% 34%, rgba(255, 61, 127, .20), transparent 70%),
+    radial-gradient(38% 40% at 78% 18%, rgba(124, 77, 255, .12), transparent 72%);
+}
+
+/* Frosted glass, used only on controls that float over other content. */
+.glass, .post__nav, .post__close, .car, .sound, .chip, .tile__badge, .workbar {
+  --glass-bg: rgba(24, 24, 24, .86);
+}
+.post__nav, .post__close {
+  border-color: rgba(255, 255, 255, .14);
+  background: var(--glass-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 24px rgba(0, 0, 0, .35);
+}
+.car {
+  background: var(--glass-bg);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 4px 14px rgba(0, 0, 0, .3);
+}
+.sound, .chip, .tile__badge {
+  background: var(--glass-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+/* The "Work" bar sticks to the top while scrolling, as a glass strip. */
+.workbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(10, 10, 10, .9);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .post__nav, .post__close, .car, .sound, .chip, .tile__badge {
+    --glass-bg: rgba(40, 40, 40, .38);
+    -webkit-backdrop-filter: blur(18px) saturate(1.7);
+    backdrop-filter: blur(18px) saturate(1.7);
+  }
+  .car { --glass-bg: rgba(255, 255, 255, .16); }
+  .workbar {
+    background: rgba(10, 10, 10, .58);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .post__nav:hover, .post__close:hover { border-color: rgba(255, 255, 255, .3); background: rgba(70, 70, 70, .5); }
+  .car:hover { background: rgba(255, 255, 255, .28); }
+}
+
+/* Color backdrop: a big, blurred, darkened copy of the open project's
+   artwork fills the screen behind the post. Two layers crossfade. */
+.post::backdrop { background: rgba(0, 0, 0, .9); }
+.post__ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.post__amb {
+  position: absolute;
+  inset: -10%;
+  background: center / cover no-repeat;
+  filter: blur(70px) saturate(1.6) brightness(.5);
+  transform: scale(1.15);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.post__amb.is-on { opacity: 1; }
+.post__ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55) 100%);
+}
+.post__shell {
+  position: relative;
+  z-index: 1;
+  border-color: rgba(255, 255, 255, .1);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .55);
+}
+
+@media (max-width: 820px) {
+  /* Phones: the color shows through the top bar and behind the caption. */
+  .post__amb { filter: blur(60px) saturate(1.5) brightness(.32); }
+  .post__shell, .post__panel { background: transparent; box-shadow: none; }
+  .post__bar { position: relative; z-index: 2; background: rgba(10, 10, 10, .5); border-bottom-color: rgba(255, 255, 255, .08); }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .post__bar {
+      background: rgba(10, 10, 10, .3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      backdrop-filter: blur(20px) saturate(1.6);
+    }
+  }
+  .post__nav, .post__close { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Visitors who ask their device for less transparency get solid controls. */
+@media (prefers-reduced-transparency: reduce) {
+  .post__nav, .post__close, .car, .sound, .chip, .tile__badge, .workbar, .post__bar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: #181818 !important;
+  }
+  .post__amb { display: none; }
+}
+/* ======================= END OF DESIGN LAYER ======================= */
+
 /* ---------- Reduced motion: no scale, simple fades ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -867,9 +1059,6 @@ img.fill { object-fit: contain; }
           Contact
         </a>
       </p>
-
-      <!-- OPTIONAL LINE: delete this whole <p> to remove it. -->
-      <p class="bio__aside">Yes, this looks like a social profile. Here's what a social profile won't show you: the results.</p>
     </div>
   </header>
 
@@ -898,6 +1087,7 @@ img.fill { object-fit: contain; }
 
 <!-- ============ POST VIEW ============ -->
 <dialog class="post" id="post" aria-labelledby="post-title">
+  <div class="post__ambient" aria-hidden="true"><div class="post__amb"></div><div class="post__amb"></div></div>
   <div class="post__bar">
     <p class="post__count" id="post-count" aria-hidden="true"></p>
     <button class="post__nav post__nav--prev" id="post-prev" type="button" aria-label="Previous project">
@@ -960,6 +1150,7 @@ img.fill { object-fit: contain; }
        tags          Skill tags, written without the "#"
        originalUrl   Link to the live post        ("" hides the button)
        originalLabel Optional button text instead of "View original post"
+       note          Optional first-person line in Juan's own words, shown as "In my words"
        gondolaUrl    "Verified on Gondola" link   ("" hides it)
        caseStudyUrl  "Read full case study" link  ("" hides it)
        behindTheScenes   Optional. One image or video path, shown as the
@@ -1023,6 +1214,7 @@ img.fill { object-fit: contain; }
         "assets/video/comets-skyline.jpg"
       ],
       description: "A teaser series that builds to a single date: a game ball, championship rings, a retro zip-up and the Houston skyline, each landing on 10.29. Swipe for four of the series' six posts.",
+      note: "I shot these on the logo-unveil production day, grabbing time with the talent between takes for the main video. The challenge was teasing the jacket without ever showing the new logo, which got tricky at our last location, the POST, with visitors walking through all day.",
       role: "Filming and editing",
       tools: "Adobe Creative Suite",
       result: "About 453K combined views across the 6-post series; the top post reached 150K",
@@ -1045,6 +1237,7 @@ img.fill { object-fit: contain; }
         "assets/fanfest-4.png"
       ],
       description: "Social graphics for FIFA Fan Festival Houston during the 2026 World Cup: final-match day details, the festival's one-month run, a bracket prediction with Bun B, and a welcome for the DR Congo team's Houston base camp.",
+      note: "Working on the World Cup in Houston was a dream come true. It really hit me at the DR Congo team hotel, capturing their arrival face to face with players like Aaron Wan-Bissaka.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
       tools: "Adobe Creative Suite",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
@@ -1068,6 +1261,7 @@ img.fill { object-fit: contain; }
         "assets/video/cam-sleeps.jpg"
       ],
       description: "Two seasons of athlete content for Mattress Firm with Cameron Brink. Shown here is season 2's \"Questions with Cam,\" a short-form Q&A series with quick questions, on-screen captions for sound-off viewing and a branded end card. Season 1's video became the client's most-viewed social video at the time; watch it with the link below.",
+      note: "I edited the season 1 video as an intern, my first social edit for a major brand, and it went on to pass 974K views. The emoji-style edit was a blast to build, and I came back to edit season 2.",
       role: "Video editing",
       tools: "Adobe Premiere Pro",
       result: "Season 1 video: 974K+ views, the client's most-viewed social video at the time. The partnership returned for a second season.",
@@ -1113,6 +1307,7 @@ img.fill { object-fit: contain; }
         "assets/video/htx-media-day.jpg"
       ],
       description: "Behind-the-scenes reel from HTX Soccer's 2026 media day, following players as they unbox and show off the new TDECU-sponsored kits between shoots.",
+      note: "The year before, I was on set directing players' poses for the photographer. This year I ran the behind-the-scenes camera and edited the reel. The room was kept dark for the photographers' lighting, so getting clean footage without grain was the real challenge.",
       role: "Concept, filming and editing",
       tools: "Adobe Creative Suite",
       result: "11.8K views on HTX Soccer's channel",
@@ -1148,11 +1343,16 @@ img.fill { object-fit: contain; }
       title: "Fan Festival Venue Reels",
       type: "reel",
       categories: ["events", "video"],
-      thumbnail: CCV + "RPu7ZIqvZ5p/embed?api_key=behance1&bgcolor=%23000000",
+      thumbnail: "assets/video/venue-houston-hall.jpg",
       media: [
-        CCV + "RPu7ZIqvZ5p/embed?api_key=behance1&bgcolor=%23000000",
-        CCV + "Cmchr3bstJx/embed?api_key=behance1&bgcolor=%23000000",
-        CCV + "3MuHpCjUHr8/embed?api_key=behance1&bgcolor=%23000000"
+        "assets/video/venue-houston-hall.mp4",
+        "assets/video/venue-club-104.mp4",
+        "assets/video/venue-boot.mp4"
+      ],
+      posters: [
+        "assets/video/venue-houston-hall.jpg",
+        "assets/video/venue-club-104.jpg",
+        "assets/video/venue-boot.jpg"
       ],
       description: "Vertical walk-through reels introducing FIFA Fan Festival Houston spaces, including Houston Hall, Club 104 and the giant boot installation. Swipe for all three.",
       role: "On-site filming and editing at the Fan Festival, delivered same-day or next-day",
@@ -1165,7 +1365,7 @@ img.fill { object-fit: contain; }
     },
     {
       id: 9,
-      title: "Football Gameday Graphics",
+      title: "TDECU Gameday Graphics",
       type: "carousel",
       categories: ["design"],
       aspect: "4/5",
@@ -1175,7 +1375,7 @@ img.fill { object-fit: contain; }
         "assets/gameday-2.png",
         "assets/gameday-3.png"
       ],
-      description: "Home opener and gameday graphics built around the mascot, player photography and bold scoreboard type, with kickoff details readable at a glance.",
+      description: "Gameday graphics for TDECU's social channels: University of Houston home openers for football and basketball built around the mascot, and \"Full Speed Ahead,\" wishing C.J. Stroud and the Houston Texans luck heading into the 2025 playoffs.",
       role: "Concept and design",
       tools: "Adobe Creative Suite",
       result: "",
@@ -1209,9 +1409,12 @@ img.fill { object-fit: contain; }
       title: "Athlete Appearance Recap",
       type: "reel",
       categories: ["talent", "events", "video"],
-      thumbnail: CCV + "3F5cXJgsYQA/embed?api_key=behance1&bgcolor=%23000000",
+      thumbnail: "assets/video/athlete-recap.jpg",
       media: [
-        CCV + "3F5cXJgsYQA/embed?api_key=behance1&bgcolor=%23000000"
+        "assets/video/athlete-recap.mp4"
+      ],
+      posters: [
+        "assets/video/athlete-recap.jpg"
       ],
       description: "An event recap reel covering an athlete appearance, from arrivals and a panel conversation to fan meet-and-greets and autograph signings.",
       role: "Editing, using footage filmed by a teammate",
@@ -1235,6 +1438,7 @@ img.fill { object-fit: contain; }
         "assets/goool-9.jpg", "assets/goool-10.jpg", "assets/goool-11.jpg"
       ],
       description: "A seamless panorama carousel for FIFA Fan Festival Houston: one continuous scene of celebrating fans runs across the slides, with an oversized \"GOOOL\" that stretches as you swipe.",
+      note: "The hard part was placing every photo so that no slide break landed somewhere awkward, like through the middle of a fan's face.",
       role: "Design, built as one continuous panorama across the slides",
       tools: "Adobe Creative Suite",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
@@ -1257,6 +1461,7 @@ img.fill { object-fit: contain; }
         "assets/fanfest-highlights-10.jpg", "assets/fanfest-highlights-11.jpg"
       ],
       description: "\"Where the World Came Together\": a recap carousel of favorite moments from FIFA Fan Festival Houston during the 2026 World Cup.",
+      note: "I was on site nearly every day the Fan Festival was open, capturing content and covering social. For this recap I worked from the team's creative direction and designed the carousel.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
       tools: "Adobe Creative Suite",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
@@ -1300,6 +1505,7 @@ img.fill { object-fit: contain; }
         "assets/chameleon-answer-1.jpg", "assets/chameleon-answer-2.jpg", "assets/chameleon-answer-3.jpg", "assets/chameleon-answer-4.jpg", "assets/chameleon-answer-5.jpg"
       ],
       description: "A swipe-to-play game for FIFA Fan Festival Houston: fans hunt for the Meccha Chameleon hidden in five crowd photos, then swipe on to the answer slides that circle where it was hiding.",
+      note: "When the indie game Meccha Chameleon blew up and brands jumped on the trend, I made our own version. Instead of lowering the opacity like most posts did, I painted each chameleon into the crowd by hand in Photoshop, so it was tough to spot but never impossible.",
       role: "Concept and design: came up with the game and designed the play and answer slides",
       tools: "Adobe Creative Suite",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
@@ -1367,6 +1573,7 @@ img.fill { object-fit: contain; }
         "assets/video/cvc-suits-sneakers.jpg"
       ],
       description: "Short-form video for the American Cancer Society's Coaches vs. Cancer program: a coach-led pancreatic cancer awareness story, a tip-off event promo and a Suits & Sneakers locker-room spot.",
+      note: "I started as the editor, cutting footage to a creative brief, and grew into leading the series. I dug through a big library of film-room footage to find the stories and planned them into the content calendar, like breast cancer pieces for October.",
       role: "Concept and editing, built from film-room footage",
       tools: "Adobe Creative Suite",
       result: "",
@@ -1553,6 +1760,7 @@ img.fill { object-fit: contain; }
         "assets/pixel-stretch-4.jpg", "assets/pixel-stretch-5.jpg"
       ],
       description: "A take on the pixel-stretch trend for FIFA Fan Festival Houston: action shots of players on the festival pitch, with part of each photo pulled into sweeping streaks of color that frame the play.",
+      note: "The pixel-stretch look was all over social during the World Cup, so I pitched bringing it to the Fan Festival with the youth players who played on the Aramco Pitch, then designed every graphic myself.",
       role: "Concept and design: brought the trend to the Host Committee's channels and edited every image",
       tools: "Adobe Photoshop",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
@@ -2152,7 +2360,10 @@ img.fill { object-fit: contain; }
   function renderPanel(p) {
     const kids = [
       h('h2', { class: 'post__title', id: 'post-title', text: p.title }),
-      p.description ? h('p', { class: 'post__desc', text: p.description }) : null
+      p.description ? h('p', { class: 'post__desc', text: p.description }) : null,
+      p.note ? h('blockquote', { class: 'post__note' },
+        h('p', { class: 'post__note-label', text: 'In my words' }),
+        h('p', { class: 'post__note-text', text: p.note })) : null
     ];
 
     const facts = h('dl', { class: 'facts' }, factRow('Role', p.role), factRow('Tools', p.tools), factRow('Result', p.result, true));
@@ -2201,6 +2412,27 @@ img.fill { object-fit: contain; }
     return vis.includes(byId(state.current)) ? vis : PROJECTS;
   }
 
+  /* Color backdrop: show the project's cover image, blurred, behind the post.
+     Uses the first video cover, or the thumbnail if it is an image file. */
+  const ambLayers = Array.from(document.querySelectorAll('.post__amb'));
+  let ambFront = 0, ambSrc = '';
+  function setAmbient(p) {
+    const cover = (p.posters && p.posters[0]) || p.thumbnail || '';
+    const src = /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(cover) ? cover : '';
+    if (src === ambSrc) return;
+    ambSrc = src;
+    const next = ambLayers[1 - ambFront], prev = ambLayers[ambFront];
+    if (!next) return;
+    if (src) {
+      next.style.backgroundImage = 'url(' + JSON.stringify(src) + ')';
+      next.classList.add('is-on');
+    } else {
+      next.classList.remove('is-on');
+    }
+    prev.classList.remove('is-on');
+    ambFront = 1 - ambFront;
+  }
+
   function renderPost(p) {
     state.current = p.id;
     const hadFocusInside = shell.contains(document.activeElement);
@@ -2221,6 +2453,7 @@ img.fill { object-fit: contain; }
     /* Landscape work (wider than about 6:5) gets the wide layout on larger screens. */
     shell.classList.toggle('is-wide', ratio > 1.2 && p.type !== 'reel');
     shell.style.setProperty('--mw', p.type === 'reel' ? 9 / 16 : Math.min(1, ratio).toFixed(4));
+    setAmbient(p);
     renderMedia(p);
     renderPanel(p);
     $('#post-live').textContent = p.title + ', ' + (TYPE_LABEL[p.type] || 'project') + ', ' + pos + ' of ' + list.length;
