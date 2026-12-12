@@ -1126,8 +1126,12 @@ body::before {
   background: linear-gradient(135deg, #d6266a 0%, #9a2fd6 55%, #6a3df0 100%);
   background-origin: border-box; /* start the fill under the transparent border so it doesn't repeat as thin colored slivers at the edges */
 }
-/* Brand logos (solid shapes) read heavier than the thin-line icons, so they run a little smaller */
-.bio__links .i--brand { width: 16px; height: 16px; }
+/* Optical balance (measured 2026-12-12): the line icons sit ~1px above the text's
+   visual center, so nudge them down. The logo fills its whole box while the line
+   icons have ~2px of built-in space, so it runs at 14px with 2px side margins to
+   match their visible size and spacing. */
+.bio__links .i { position: relative; top: 1px; }
+.bio__links .i--brand { width: 14px; height: 14px; margin: 0 2px; }
 /* Small note at the bottom of the screen ("Email copied: ...") */
 .toast {
   position: fixed;
