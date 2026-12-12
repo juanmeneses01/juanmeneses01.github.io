@@ -1144,6 +1144,8 @@ body::before {
   font-size: 14px;
 }
 .bio__loc .i { width: 15px; height: 15px; margin-top: 3px; }
+/* Footer: the AI-workflow credit can wrap; "Back to top" never breaks apart */
+.site-footer a { flex: none; white-space: nowrap; }
 /* Small note at the bottom of the screen ("Email copied: ...") */
 .toast {
   position: fixed;
@@ -1272,7 +1274,7 @@ img, video {
   </main>
 
   <footer class="site-footer">
-    <p>Juan Meneses, Houston, TX. Open to relocation.</p>
+    <p>Built in T3 Code with a multi-agent AI workflow: Claude, OpenAI Codex and Google Gemini.</p>
     <a href="#top">Back to top</a>
   </footer>
 </div>
