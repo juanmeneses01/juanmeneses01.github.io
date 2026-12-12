@@ -24,18 +24,23 @@
   ============================================================
 -->
 <title>Juan Meneses | Digital Marketing Portfolio</title>
-<meta name="description" content="Fan-first social, video and live-event work by Juan Meneses, a bilingual (EN/ES) digital marketer moving into entertainment marketing. Based in Houston, open to NYC, LA and relocation.">
+<meta name="description" content="Social, video and photo by Juan Meneses for brands, talent and fans, including the World Cup 26 Houston Host Committee, Mattress Firm and TDECU. Bilingual (EN/ES), Houston-based, open to relocating (NYC or LA preferred).">
 <meta name="author" content="Juan Meneses">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Juan Meneses">
 <meta property="og:title" content="Juan Meneses | Digital Marketing Portfolio">
-<meta property="og:description" content="Launch teasers, talent content, live events and fan engagement, with the role, tools and result behind every project.">
-<!-- Optional once hosted: add a preview image and your live address.
-<meta property="og:image" content="https://your-site.example/assets/preview.jpg">
-<meta property="og:url" content="https://your-site.example/">
--->
+<meta property="og:description" content="Social, video and photo for brands, talent and fans, with the role and result behind every project.">
+<!-- Link preview card (shown when the link is pasted into messages and posts).
+     The image is assets/preview.jpg, 1200x630. -->
+<meta property="og:url" content="https://juanmeneses01.github.io/">
+<meta property="og:image" content="https://juanmeneses01.github.io/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Meneses, digital marketer, with six portfolio projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://juanmeneses01.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23161616' stroke='%23ff3d7f' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='system-ui,sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23f5f5f5'%3EJM%3C/text%3E%3C/svg%3E">
 
 <style>
@@ -633,22 +638,8 @@ img.fill { object-fit: contain; }
   letter-spacing: -.02em;
 }
 .post__desc { margin: 0; max-width: 62ch; }
-/* "In my words": Juan's own first-person line, set apart from the description */
-.post__note {
-  margin: 16px 0 0;
-  padding: 2px 0 2px 14px;
-  border-left: 2px solid var(--accent);
-  max-width: 62ch;
-}
-.post__note-label {
-  margin: 0 0 4px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.post__note-text { margin: 0; color: var(--text); font-style: italic; }
+/* Juan's own first-person line: a second paragraph of the description */
+.post__note { margin-top: 10px; }
 
 .facts {
   margin: 20px 0 0;
@@ -732,7 +723,8 @@ img.fill { object-fit: contain; }
     align-items: start;
     padding: 56px 12px 14px;
   }
-  .avatar:not(.avatar--sm) { --av: 152px; margin: 4px 0 0 20px; padding: 5px; }
+  /* Photo sits centered against the whole name/stats/bio column */
+  .avatar:not(.avatar--sm) { --av: 176px; align-self: center; margin: 0 0 0 12px; padding: 6px; border-width: 3px; }
   .stats { justify-content: flex-start; gap: 34px; text-align: left; }
   .stats li { display: flex; align-items: baseline; gap: 6px; }
   .stats b { font-size: 17px; }
@@ -877,6 +869,9 @@ img.fill { object-fit: contain; }
 /* Film grain + glow behind the page. The body is see-through so the grain
    (a fixed layer behind everything) shows on the background only, never on the work. */
 body { background: transparent; }
+/* The header glow is wider than the screen on purpose; never let it cause sideways scrolling */
+html { overflow-x: hidden; }                                   /* older phones */
+@supports (overflow-x: clip) { html { overflow-x: clip; } }    /* current browsers */
 body::before {
   content: "";
   position: fixed;
@@ -893,13 +888,17 @@ body::before {
   z-index: -1;
   top: -160px;
   left: 50%;
-  width: min(1200px, 140vw);
-  height: 720px;
+  /* Full screen width, so the glow never ends in a hard edge on wide screens.
+     The glow sizes grow with the screen (clamp = smallest, preferred, largest). */
+  width: 100vw;
+  height: 900px;
   transform: translateX(-50%);
   pointer-events: none;
   background:
-    radial-gradient(42% 46% at 22% 34%, rgba(255, 61, 127, .20), transparent 70%),
-    radial-gradient(38% 40% at 78% 18%, rgba(124, 77, 255, .12), transparent 72%);
+    radial-gradient(clamp(220px, 40vw, 1000px) clamp(300px, 26vw, 560px)
+      at calc(50% - clamp(140px, 22vw, 560px)) 245px, rgba(255, 61, 127, .20), transparent 70%),
+    radial-gradient(clamp(200px, 34vw, 860px) clamp(240px, 20vw, 460px)
+      at calc(50% + clamp(140px, 24vw, 620px)) 130px, rgba(124, 77, 255, .12), transparent 72%);
 }
 
 /* Frosted glass, used only on controls that float over other content. */
@@ -1007,6 +1006,100 @@ body::before {
 }
 /* ======================= END OF DESIGN LAYER ======================= */
 
+/* ==========================================================================
+   COLOR LAYER (Dec 2026, preview). Gradient story rings, gradient accents
+   and a page glow that takes each hovered tile's color. Delete this whole
+   block (and the "Tile glow" lines in the script) to go back.
+   ========================================================================== */
+:root {
+  --grad: linear-gradient(135deg, #ff3d7f 0%, #c13dff 55%, #7c4dff 100%);
+}
+/* Story rings: a gradient border around the profile photo and active filter */
+.avatar {
+  border: 2.5px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box;
+}
+.avatar--sm { border-width: 1.5px; }
+.hl__ring {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box,
+              linear-gradient(var(--line), var(--line)) border-box;
+}
+.hl:hover .hl__ring {
+  background: linear-gradient(var(--bg), var(--bg)) padding-box,
+              linear-gradient(135deg, rgba(255,61,127,.55), rgba(124,77,255,.55)) border-box;
+}
+.hl[aria-pressed="true"] .hl__ring {
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box;
+}
+/* Resume becomes a gradient pill; Contact a matching outline pill */
+.bio__links { gap: 10px; margin-top: 20px !important; }
+/* Tool tags: small, square-cornered and gray, so they read as labels, not buttons */
+.toolkit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.toolkit li {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .01em;
+}
+.highlights { padding-top: 26px; }
+.bio__links a {
+  min-height: 38px;
+  padding: 0 16px 0 13px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 14px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box;
+  transition: filter .2s ease, transform .2s ease;
+}
+.bio__links a:first-child {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+}
+.bio__links a:hover { text-decoration: none; filter: brightness(1.12); }
+/* Active "Work" underline and post buttons pick up the gradient */
+.workbar h2::before { height: 2px; top: -1.5px; background: var(--grad); }
+.btn:hover {
+  color: var(--text);
+  border-color: transparent;
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--grad) border-box;
+}
+.avatar--sm { background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; }
+/* Page glow that takes the color of the hovered tile (desktop only) */
+.page-tint {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease, background .6s ease;
+  background: radial-gradient(55% 60% at var(--tx, 50%) var(--ty, 50%), rgba(var(--tc, 255, 61, 127), .26), transparent 72%);
+}
+.page-tint.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .page-tint { transition: opacity .2s linear; } }
+
+/* ---------- View-only artwork: no long-press save menu or dragging ---------- */
+img, video {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* ---------- Reduced motion: no scale, simple fades ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1037,16 +1130,27 @@ body::before {
     </div>
 
     <ul class="stats" role="list" aria-label="Career stats">
-      <li><b id="stat-projects">11</b> <span>Projects</span></li>
       <li><b>3+</b> <span>Years</span></li>
-      <li><b>2</b> <span>Languages</span></li>
+      <li><b>8+</b> <span>Brands</span></li>
+      <li><b>EN/ES</b> <span>Bilingual</span></li>
     </ul>
 
     <div class="bio">
       <!-- EDIT: bio text. Keep it to 3 or 4 short lines. -->
-      <p>Digital Marketing Coordinator. Fan-first social, video and live-event content.</p>
-      <p>Next up: entertainment marketing in film, TV, games and music.</p>
-      <p>Bilingual (EN/ES). Houston, open to NYC, LA and relocation.</p>
+      <p>Social, video and photo for brands, talent and fans.</p>
+      <p>Work for the World Cup 26 Houston Host Committee, Mattress Firm, TDECU and more.</p>
+      <p>Looking to bring that to film, TV, games and music.</p>
+      <p>Houston-based, open to relocating (NYC or LA preferred).</p>
+
+      <!-- EDIT: the tools you use. Add or remove an <li> to change the list. -->
+      <ul class="toolkit" aria-label="Tools">
+        <li>Photoshop</li>
+        <li>Illustrator</li>
+        <li>Premiere Pro</li>
+        <li>After Effects</li>
+        <li>Lightroom</li>
+        <li>Canva</li>
+      </ul>
 
       <p class="bio__links">
         <!-- EDIT: resume path and contact email. -->
@@ -1139,8 +1243,9 @@ body::before {
        title         Project name
        type          "image" | "carousel" | "video" | "reel" | "deck" | "campaign"
                      ("reel" is a vertical 9:16 video)
-       categories    Any of: "video", "launches", "talent", "events", "fans",
-                     "partners", "design", "decks"
+       categories    Filters it shows under. Any of: "video", "design", "photo",
+                     "talent", "events"
+       client        Who the work was for, shown above the title ("" hides it)
        thumbnail     Square image for the grid, e.g. "assets/projects/x-thumb.jpg"
        media         Image and/or video paths shown in the post view, in order.
                      One path = single view. Several = carousel.
@@ -1150,7 +1255,7 @@ body::before {
        tags          Skill tags, written without the "#"
        originalUrl   Link to the live post        ("" hides the button)
        originalLabel Optional button text instead of "View original post"
-       note          Optional first-person line in Juan's own words, shown as "In my words"
+       note          Optional first-person line in Juan's own words, shown as a second paragraph under the description
        gondolaUrl    "Verified on Gondola" link   ("" hides it)
        caseStudyUrl  "Read full case study" link  ("" hides it)
        behindTheScenes   Optional. One image or video path, shown as the
@@ -1178,7 +1283,8 @@ body::before {
       id: 1,
       title: "College Commitments Campaign",
       type: "campaign",
-      categories: ["talent", "design"],
+      categories: ["talent","design"],
+      client: "HTX Soccer",
       aspect: "4/5",
       thumbnail: "assets/commitments-1.png",
       media: [
@@ -1186,11 +1292,11 @@ body::before {
         "assets/commitments-2.png",
         "assets/commitments-3.png"
       ],
-      description: "Recruiting-season graphics for HTX Soccer celebrating college commitments, from the club-wide total since 2008 to class-by-class milestones and individual signing announcements. A shared black-and-gold system ties every post into one campaign.",
+      description: "A black-and-gold campaign for HTX Soccer celebrating 800+ college commitments, from club milestones to individual signings.",
       role: "Concept and design: took the club's ask to celebrate 800+ college commitments and built the campaign from there",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["TalentContent", "CampaignStrategy", "GraphicDesign"],
+      tags: ["TalentContent"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1199,7 +1305,8 @@ body::before {
       id: 2,
       title: "Comets 10.29 Teasers",
       type: "reel",
-      categories: ["launches", "video"],
+      categories: ["video"],
+      client: "Houston Comets",
       thumbnail: "assets/video/comets-basketball.jpg",
       media: [
         "assets/video/comets-basketball.mp4",
@@ -1213,12 +1320,12 @@ body::before {
         "assets/video/comets-zipup.jpg",
         "assets/video/comets-skyline.jpg"
       ],
-      description: "A teaser series that builds to a single date: a game ball, championship rings, a retro zip-up and the Houston skyline, each landing on 10.29. Swipe for four of the series' six posts.",
+      description: "A teaser series for 10.29: a game ball, championship rings, a retro zip-up and the Houston skyline. Four of six posts shown.",
       note: "I shot these on the logo-unveil production day, grabbing time with the talent between takes for the main video. The challenge was teasing the jacket without ever showing the new logo, which got tricky at our last location, the POST, with visitors walking through all day.",
       role: "Filming and editing",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "About 453K combined views across the 6-post series; the top post reached 150K",
-      tags: ["ShortFormVideo", "LaunchCampaign", "VideoEditing"],
+      tags: ["LaunchCampaign", "ShortFormVideo"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1227,7 +1334,8 @@ body::before {
       id: 3,
       title: "FIFA Fan Festival Houston",
       type: "carousel",
-      categories: ["events", "design"],
+      categories: ["events","design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
       thumbnail: "assets/fanfest-2.png",
       media: [
@@ -1236,12 +1344,12 @@ body::before {
         "assets/fanfest-3.png",
         "assets/fanfest-4.png"
       ],
-      description: "Social graphics for FIFA Fan Festival Houston during the 2026 World Cup: final-match day details, the festival's one-month run, a bracket prediction with Bun B, and a welcome for the DR Congo team's Houston base camp.",
+      description: "FIFA Fan Festival Houston graphics: final-match details, the one-month run, a Bun B bracket post and a DR Congo welcome.",
       note: "Working on the World Cup in Houston was a dream come true. It really hit me at the DR Congo team hotel, capturing their arrival face to face with players like Aaron Wan-Bissaka.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["SocialMedia", "EventMarketing", "GraphicDesign"],
+      tags: ["EventMarketing", "TalentContent"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1250,7 +1358,8 @@ body::before {
       id: 4,
       title: "Mattress Firm × Cameron Brink",
       type: "reel",
-      categories: ["talent", "video", "partners"],
+      categories: ["talent","video"],
+      client: "Mattress Firm",
       thumbnail: "assets/video/cam-bedtime-routine.jpg",
       media: [
         "assets/video/cam-bedtime-routine.mp4",
@@ -1260,12 +1369,12 @@ body::before {
         "assets/video/cam-bedtime-routine.jpg",
         "assets/video/cam-sleeps.jpg"
       ],
-      description: "Two seasons of athlete content for Mattress Firm with Cameron Brink. Shown here is season 2's \"Questions with Cam,\" a short-form Q&A series with quick questions, on-screen captions for sound-off viewing and a branded end card. Season 1's video became the client's most-viewed social video at the time; watch it with the link below.",
+      description: "Season 2 of \"Questions with Cam,\" a short-form Q&A series with Cameron Brink for Mattress Firm.",
       note: "I edited the season 1 video as an intern, my first social edit for a major brand, and it went on to pass 974K views. The emoji-style edit was a blast to build, and I came back to edit season 2.",
       role: "Video editing",
-      tools: "Adobe Premiere Pro",
+      tools: "",
       result: "Season 1 video: 974K+ views, the client's most-viewed social video at the time. The partnership returned for a second season.",
-      tags: ["TalentContent", "BrandPartnerships", "VideoEditing"],
+      tags: ["TalentContent", "BrandPartnerships", "ShortFormVideo"],
       originalUrl: "https://www.instagram.com/reel/C92R8uMO3z6/",
       originalLabel: "Watch the 974K-view video",
       gondolaUrl: "",
@@ -1275,7 +1384,8 @@ body::before {
       id: 5,
       title: "Coaches vs. Cancer",
       type: "campaign",
-      categories: ["partners", "design"],
+      categories: ["design"],
+      client: "Coaches vs. Cancer",
       aspect: "4/5",
       thumbnail: "assets/coaches-1.png",
       media: [
@@ -1285,11 +1395,11 @@ body::before {
         "assets/coaches-4.png",
         "assets/coaches-5.png"
       ],
-      description: "Campaign graphics for the American Cancer Society and NABC Coaches vs. Cancer program: a tournament good-luck post for the coaches and a series featuring custom school-themed sneakers.",
+      description: "American Cancer Society Coaches vs. Cancer graphics: a tournament good-luck post and a custom school-sneaker series.",
       role: "Design, with concept ideas developed together with the team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["CauseMarketing", "GraphicDesign", "CampaignStrategy"],
+      tags: ["CauseMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1298,7 +1408,8 @@ body::before {
       id: 6,
       title: "HTX Soccer Media Day",
       type: "reel",
-      categories: ["talent", "video"],
+      categories: ["talent","video"],
+      client: "HTX Soccer",
       thumbnail: "assets/video/htx-media-day.jpg",
       media: [
         "assets/video/htx-media-day.mp4"
@@ -1306,12 +1417,12 @@ body::before {
       posters: [
         "assets/video/htx-media-day.jpg"
       ],
-      description: "Behind-the-scenes reel from HTX Soccer's 2026 media day, following players as they unbox and show off the new TDECU-sponsored kits between shoots.",
+      description: "Behind-the-scenes reel from HTX Soccer's 2026 media day as players unbox the new TDECU-sponsored kits.",
       note: "The year before, I was on set directing players' poses for the photographer. This year I ran the behind-the-scenes camera and edited the reel. The room was kept dark for the photographers' lighting, so getting clean footage without grain was the real challenge.",
       role: "Concept, filming and editing",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "11.8K views on HTX Soccer's channel",
-      tags: ["BehindTheScenes", "VideoEditing", "TalentContent"],
+      tags: ["TalentContent", "BrandPartnerships", "ShortFormVideo"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1320,7 +1431,8 @@ body::before {
       id: 7,
       title: "HTX Soccer Player Spotlights",
       type: "carousel",
-      categories: ["talent", "design"],
+      categories: ["talent","design"],
+      client: "HTX Soccer",
       aspect: "4/5",
       thumbnail: "assets/spotlights-1.png",
       media: [
@@ -1329,11 +1441,11 @@ body::before {
         "assets/spotlights-3.png",
         "assets/spotlights-4.png"
       ],
-      description: "Athlete announcement graphics for HTX Soccer, including a U-17 Women's National Team call-up and an Austin FC Academy trial invite, plus a registration post for the club's technical and fitness camps.",
+      description: "HTX Soccer athlete announcements, including a U-17 Women's National Team call-up, plus a camp registration post.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["TalentContent", "GraphicDesign", "SocialMedia"],
+      tags: ["TalentContent"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1342,7 +1454,8 @@ body::before {
       id: 8,
       title: "Fan Festival Venue Reels",
       type: "reel",
-      categories: ["events", "video"],
+      categories: ["events","video"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       thumbnail: "assets/video/venue-houston-hall.jpg",
       media: [
         "assets/video/venue-houston-hall.mp4",
@@ -1354,11 +1467,11 @@ body::before {
         "assets/video/venue-club-104.jpg",
         "assets/video/venue-boot.jpg"
       ],
-      description: "Vertical walk-through reels introducing FIFA Fan Festival Houston spaces, including Houston Hall, Club 104 and the giant boot installation. Swipe for all three.",
+      description: "Walk-through reels of FIFA Fan Festival Houston spaces: Houston Hall, Club 104 and the giant boot.",
       role: "On-site filming and editing at the Fan Festival, delivered same-day or next-day",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["ShortFormVideo", "VideoEditing", "EventMarketing"],
+      tags: ["EventMarketing", "ShortFormVideo"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1368,6 +1481,7 @@ body::before {
       title: "TDECU Gameday Graphics",
       type: "carousel",
       categories: ["design"],
+      client: "TDECU",
       aspect: "4/5",
       thumbnail: "assets/gameday-1.png",
       media: [
@@ -1375,11 +1489,11 @@ body::before {
         "assets/gameday-2.png",
         "assets/gameday-3.png"
       ],
-      description: "Gameday graphics for TDECU's social channels: University of Houston home openers for football and basketball built around the mascot, and \"Full Speed Ahead,\" wishing C.J. Stroud and the Houston Texans luck heading into the 2025 playoffs.",
+      description: "TDECU gameday graphics: UH football and basketball home openers, and \"Full Speed Ahead\" for C.J. Stroud and the Texans' 2025 playoffs.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["GraphicDesign", "LiveEvents", "SocialMedia"],
+      tags: ["BrandPartnerships", "EventMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1388,27 +1502,29 @@ body::before {
       id: 10,
       title: "TDECU Member Gift Activation",
       type: "campaign",
-      categories: ["partners", "events"],
+      categories: ["events","design"],
+      client: "TDECU",
       aspect: "9/16",
       thumbnail: "assets/tdecu-1.png",
       media: [
         "assets/tdecu-1.png",
         "assets/tdecu-2.png"
       ],
-      description: "Sponsor activation graphics for TDECU's member gift giveaways at Houston Cougars and Houston Texans home games, telling members exactly where and when to pick up.",
+      description: "TDECU member gift giveaways at Cougars and Texans home games, showing members exactly where and when to pick up.",
       role: "Design, with concept ideas developed together with the team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["SponsorActivation", "GraphicDesign", "CampaignStrategy"],
+      tags: ["BrandPartnerships", "EventMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
     },
     {
       id: 11,
-      title: "Athlete Appearance Recap",
+      title: "C.J. Stroud × TDECU Appearance",
       type: "reel",
-      categories: ["talent", "events", "video"],
+      categories: ["talent","events","video"],
+      client: "TDECU",
       thumbnail: "assets/video/athlete-recap.jpg",
       media: [
         "assets/video/athlete-recap.mp4"
@@ -1416,11 +1532,11 @@ body::before {
       posters: [
         "assets/video/athlete-recap.jpg"
       ],
-      description: "An event recap reel covering an athlete appearance, from arrivals and a panel conversation to fan meet-and-greets and autograph signings.",
+      description: "Recap reel of C.J. Stroud's TDECU appearance: arrivals, a panel, fan meet-and-greets and autographs.",
       role: "Editing, using footage filmed by a teammate",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["EventRecap", "VideoEditing", "ShortFormVideo"],
+      tags: ["TalentContent", "BrandPartnerships", "ShortFormVideo"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1429,7 +1545,8 @@ body::before {
       id: 12,
       title: "GOOOL Panorama Carousel",
       type: "carousel",
-      categories: ["fans", "events"],
+      categories: ["events","design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
       thumbnail: "assets/goool-1.jpg",
       media: [
@@ -1437,12 +1554,12 @@ body::before {
         "assets/goool-5.jpg", "assets/goool-6.jpg", "assets/goool-7.jpg", "assets/goool-8.jpg",
         "assets/goool-9.jpg", "assets/goool-10.jpg", "assets/goool-11.jpg"
       ],
-      description: "A seamless panorama carousel for FIFA Fan Festival Houston: one continuous scene of celebrating fans runs across the slides, with an oversized \"GOOOL\" that stretches as you swipe.",
+      description: "One continuous scene of celebrating fans across every slide, with an oversized \"GOOOL\" that stretches as you swipe.",
       note: "The hard part was placing every photo so that no slide break landed somewhere awkward, like through the middle of a fan's face.",
       role: "Design, built as one continuous panorama across the slides",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["SocialMedia", "CarouselDesign", "FanEngagement"],
+      tags: ["FanEngagement"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1451,7 +1568,8 @@ body::before {
       id: 13,
       title: "Fan Festival Highlights",
       type: "carousel",
-      categories: ["events", "fans"],
+      categories: ["events","design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "3/4",
       thumbnail: "assets/fanfest-highlights-1.jpg",
       media: [
@@ -1460,12 +1578,12 @@ body::before {
         "assets/fanfest-highlights-7.jpg", "assets/fanfest-highlights-8.jpg", "assets/fanfest-highlights-9.jpg",
         "assets/fanfest-highlights-10.jpg", "assets/fanfest-highlights-11.jpg"
       ],
-      description: "\"Where the World Came Together\": a recap carousel of favorite moments from FIFA Fan Festival Houston during the 2026 World Cup.",
+      description: "\"Where the World Came Together\": a recap of favorite moments from FIFA Fan Festival Houston.",
       note: "I was on site nearly every day the Fan Festival was open, capturing content and covering social. For this recap I worked from the team's creative direction and designed the carousel.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["EventRecap", "SocialMedia", "CarouselDesign"],
+      tags: ["EventMarketing", "FanEngagement"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1474,7 +1592,8 @@ body::before {
       id: 14,
       title: "Houston Stadium Highlights",
       type: "carousel",
-      categories: ["events"],
+      categories: ["events","design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "3/4",
       thumbnail: "assets/stadium-highlights-1.jpg",
       media: [
@@ -1483,11 +1602,11 @@ body::before {
         "assets/stadium-highlights-7.jpg", "assets/stadium-highlights-8.jpg", "assets/stadium-highlights-9.jpg",
         "assets/stadium-highlights-10.jpg", "assets/stadium-highlights-11.jpg", "assets/stadium-highlights-12.jpg"
       ],
-      description: "\"Where History Was Made\": a 12-slide recap of the FIFA World Cup 26 matches played in Houston, from the opening ceremony to the stands.",
+      description: "\"Where History Was Made\": a 12-slide recap of the World Cup matches played in Houston.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["EventRecap", "LiveEvents", "CarouselDesign"],
+      tags: ["EventMarketing", "FanEngagement"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1496,7 +1615,8 @@ body::before {
       id: 15,
       title: "Find the Meccha Chameleon",
       type: "carousel",
-      categories: ["fans"],
+      categories: ["design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
       thumbnail: "assets/chameleon-0.jpg",
       media: [
@@ -1504,12 +1624,12 @@ body::before {
         "assets/chameleon-1.jpg", "assets/chameleon-2.jpg", "assets/chameleon-3.jpg", "assets/chameleon-4.jpg", "assets/chameleon-5.jpg",
         "assets/chameleon-answer-1.jpg", "assets/chameleon-answer-2.jpg", "assets/chameleon-answer-3.jpg", "assets/chameleon-answer-4.jpg", "assets/chameleon-answer-5.jpg"
       ],
-      description: "A swipe-to-play game for FIFA Fan Festival Houston: fans hunt for the Meccha Chameleon hidden in five crowd photos, then swipe on to the answer slides that circle where it was hiding.",
+      description: "A swipe-to-play game: find the Meccha Chameleon hidden in five crowd photos, then swipe for the answers.",
       note: "When the indie game Meccha Chameleon blew up and brands jumped on the trend, I made our own version. Instead of lowering the opacity like most posts did, I painted each chameleon into the crowd by hand in Photoshop, so it was tough to spot but never impossible.",
       role: "Concept and design: came up with the game and designed the play and answer slides",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["InteractiveContent", "FanEngagement", "SocialMedia"],
+      tags: ["FanEngagement"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1518,7 +1638,8 @@ body::before {
       id: 16,
       title: "World Cup Social Graphics",
       type: "carousel",
-      categories: ["launches", "events", "design"],
+      categories: ["events","design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
       thumbnail: "assets/wc-netherlands-1.jpg",
       media: [
@@ -1527,11 +1648,11 @@ body::before {
         "assets/wc-100-days-out.jpg",
         "assets/wc-airbnb-1.jpg", "assets/wc-airbnb-2.jpg"
       ],
-      description: "Social graphics from the run-up to and during the 2026 World Cup in Houston: a team \"did you know\" series, playoff tournament announcements, a 100-days-out countdown and a partner event promo with Airbnb.",
+      description: "World Cup graphics: a \"did you know\" series, playoff announcements, a 100-days-out countdown and an Airbnb event promo.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["SocialMedia", "GraphicDesign", "LiveEvents"],
+      tags: ["EventMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1540,18 +1661,19 @@ body::before {
       id: 17,
       title: "World Cup Community Impact",
       type: "carousel",
-      categories: ["fans", "design"],
+      categories: ["design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
       thumbnail: "assets/impact-women-in-sports.jpg",
       media: [
         "assets/impact-women-in-sports.jpg",
         "assets/impact-action-plan.jpg"
       ],
-      description: "Community-impact posts tied to the 2026 World Cup in Houston: a National Girls and Women in Sports Day feature and a launch post for the Human Rights Action Plan progress tracker.",
+      description: "World Cup community posts: a Girls and Women in Sports Day feature and the Human Rights Action Plan tracker launch.",
       role: "Design for the Houston Host Committee's social channels, as part of a 3-person team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["CauseMarketing", "SocialMedia", "GraphicDesign"],
+      tags: ["CauseMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1560,7 +1682,8 @@ body::before {
       id: 18,
       title: "Coaches vs. Cancer Reels",
       type: "reel",
-      categories: ["video", "partners"],
+      categories: ["video"],
+      client: "Coaches vs. Cancer",
       thumbnail: "assets/video/cvc-matt-painter.jpg",
       media: [
         "assets/video/cvc-matt-painter.mp4",
@@ -1572,12 +1695,12 @@ body::before {
         "assets/video/cvc-mike-martin.jpg",
         "assets/video/cvc-suits-sneakers.jpg"
       ],
-      description: "Short-form video for the American Cancer Society's Coaches vs. Cancer program: a coach-led pancreatic cancer awareness story, a tip-off event promo and a Suits & Sneakers locker-room spot.",
+      description: "Coaches vs. Cancer short-form video: a pancreatic cancer awareness story, a tip-off promo and a Suits & Sneakers spot.",
       note: "I started as the editor, cutting footage to a creative brief, and grew into leading the series. I dug through a big library of film-room footage to find the stories and planned them into the content calendar, like breast cancer pieces for October.",
       role: "Concept and editing, built from film-room footage",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["CauseMarketing", "ShortFormVideo", "VideoEditing"],
+      tags: ["CauseMarketing", "ShortFormVideo"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1586,18 +1709,19 @@ body::before {
       id: 19,
       title: "Girls Academy Champions Cup",
       type: "campaign",
-      categories: ["talent", "design"],
+      categories: ["talent","design"],
+      client: "HTX Soccer",
       aspect: "4/5",
       thumbnail: "assets/ga-league-1.jpg",
       media: [
         "assets/ga-league-1.jpg", "assets/ga-league-2.jpg",
         "assets/ga-cup-quote-1.jpg", "assets/ga-cup-quote-2.jpg"
       ],
-      description: "Promotion for HTX Soccer's Girls Academy program and its Champions Cup title: recruiting-stat promos for the league and player quote graphics.",
+      description: "Promos for HTX Soccer's Girls Academy and its Champions Cup title: recruiting stats and player quotes.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["TalentContent", "GraphicDesign", "CampaignStrategy"],
+      tags: ["TalentContent"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1606,7 +1730,8 @@ body::before {
       id: 20,
       title: "Player Call-Ups & Talent IDs",
       type: "carousel",
-      categories: ["talent", "design"],
+      categories: ["talent","design"],
+      client: "HTX Soccer",
       aspect: "4/5",
       thumbnail: "assets/callup-ruben-andrade.jpg",
       media: [
@@ -1616,11 +1741,11 @@ body::before {
         "assets/callup-girls-talent-id-1.jpg",
         "assets/callup-girls-talent-id-2.jpg"
       ],
-      description: "Graphics celebrating HTX Soccer players selected for national team camps and U.S. Soccer Talent ID events, plus a professional debut.",
+      description: "HTX Soccer players selected for national team camps and U.S. Soccer Talent ID events, plus a pro debut.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["TalentContent", "GraphicDesign", "SocialMedia"],
+      tags: ["TalentContent"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1629,7 +1754,8 @@ body::before {
       id: 21,
       title: "Facility Field Maps",
       type: "carousel",
-      categories: ["events", "design"],
+      categories: ["design"],
+      client: "HTX Soccer",
       aspect: "16/9",
       thumbnail: "assets/fieldmap-bear-branch.jpg",
       media: [
@@ -1637,11 +1763,11 @@ body::before {
         "assets/fieldmap-falcon-wingpark.jpg",
         "assets/fieldmap-gosling.jpg"
       ],
-      description: "Field maps for three HTX Soccer facilities, with every field numbered and laid out in the club's colors.",
+      description: "Field maps for three HTX Soccer facilities, every field numbered in the club's colors.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["InformationDesign", "GraphicDesign", "EventMarketing"],
+      tags: [],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1650,7 +1776,8 @@ body::before {
       id: 22,
       title: "HTX Soccer Club Promos",
       type: "carousel",
-      categories: ["launches", "design"],
+      categories: ["design"],
+      client: "HTX Soccer",
       aspect: "4/5",
       thumbnail: "assets/htx-promo-world-cup.jpg",
       media: [
@@ -1658,11 +1785,11 @@ body::before {
         "assets/htx-promo-rec.jpg",
         "assets/htx-promo-bca.jpg"
       ],
-      description: "Club promotions for HTX Soccer: World Cup kickoff content, a recreational league registration push and a pink charity jersey for Breast Cancer Awareness month.",
+      description: "HTX Soccer promos: World Cup kickoff, rec league registration and a pink Breast Cancer Awareness jersey.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["GraphicDesign", "SocialMedia", "CampaignStrategy"],
+      tags: ["LaunchCampaign", "CauseMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1671,7 +1798,8 @@ body::before {
       id: 23,
       title: "TDECU #ForTheCity",
       type: "image",
-      categories: ["partners", "design"],
+      categories: ["design"],
+      client: "TDECU",
       aspect: "1/1",
       thumbnail: "assets/tdecu-uh-champs.jpg",
       media: [
@@ -1679,30 +1807,9 @@ body::before {
       ],
       description: "A #ForTheCity sponsor graphic for TDECU and the University of Houston.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["SponsorActivation", "GraphicDesign", "BrandPartnerships"],
-      originalUrl: "",
-      gondolaUrl: "",
-      caseStudyUrl: ""
-    },
-    {
-      id: 24,
-      title: "Masters Hospitality Newsletter",
-      type: "carousel",
-      categories: ["design"],
-      aspect: "4/5",
-      thumbnail: "assets/masters-newsletter-1.jpg",
-      media: [
-        "assets/masters-newsletter-1.jpg",
-        "assets/masters-newsletter-2.jpg",
-        "assets/masters-newsletter-3.jpg"
-      ],
-      description: "Editorial graphics for a hospitality newsletter previewing the 90th Masters Tournament.",
-      role: "Concept and design: built a reusable template that turns newsletter topics into social posts",
-      tools: "Adobe Creative Suite",
-      result: "",
-      tags: ["EmailMarketing", "EditorialDesign", "Hospitality"],
+      tags: ["BrandPartnerships"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1711,17 +1818,18 @@ body::before {
       id: 25,
       title: "OZFC Academy Celebration",
       type: "image",
-      categories: ["events", "design"],
+      categories: ["events","design"],
+      client: "Ozark FC",
       aspect: "4/5",
       thumbnail: "assets/ozfc-academy-invite.jpg",
       media: [
         "assets/ozfc-academy-invite.jpg"
       ],
-      description: "Event invitation for Ozark FC's academy celebration, revealing the club's official academy kits and launching its inaugural season.",
+      description: "An invite for Ozark FC's academy celebration, revealing its academy kits and first season.",
       role: "Concept and design",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["EventMarketing", "GraphicDesign", "Invitation"],
+      tags: ["EventMarketing", "LaunchCampaign"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1730,7 +1838,8 @@ body::before {
       id: 26,
       title: "Website & Email Graphics",
       type: "carousel",
-      categories: ["design", "partners"],
+      categories: ["design"],
+      client: "HTX Soccer · TDECU",
       aspect: "16/10",
       thumbnail: "assets/ga-cup-web-slider.jpg",
       media: [
@@ -1739,11 +1848,11 @@ body::before {
         "assets/tdecu-email-cj.jpg",
         "assets/tdecu-email-shasta.jpg"
       ],
-      description: "Landscape work for web and email: an HTX Soccer Champions Cup website slider, a wide college-commitment feature card, and debit card email headers for TDECU.",
+      description: "Web and email pieces: a Champions Cup website slider, a college-commitment feature card and TDECU email headers.",
       role: "Design, with concept ideas developed together with the team",
-      tools: "Adobe Creative Suite",
+      tools: "",
       result: "",
-      tags: ["WebDesign", "EmailMarketing", "GraphicDesign"],
+      tags: [],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1752,19 +1861,111 @@ body::before {
       id: 27,
       title: "Pixel Stretch Trend",
       type: "carousel",
-      categories: ["fans", "events", "design"],
+      categories: ["events","design"],
+      client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
       thumbnail: "assets/pixel-stretch-1.jpg",
       media: [
         "assets/pixel-stretch-1.jpg", "assets/pixel-stretch-2.jpg", "assets/pixel-stretch-3.jpg",
         "assets/pixel-stretch-4.jpg", "assets/pixel-stretch-5.jpg"
       ],
-      description: "A take on the pixel-stretch trend for FIFA Fan Festival Houston: action shots of players on the festival pitch, with part of each photo pulled into sweeping streaks of color that frame the play.",
+      description: "The pixel-stretch trend on Fan Festival action shots, with part of each photo pulled into streaks of color.",
       note: "The pixel-stretch look was all over social during the World Cup, so I pitched bringing it to the Fan Festival with the youth players who played on the Aramco Pitch, then designed every graphic myself.",
       role: "Concept and design: brought the trend to the Host Committee's channels and edited every image",
-      tools: "Adobe Photoshop",
+      tools: "",
       result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
-      tags: ["TrendContent", "PhotoEditing", "FanEngagement"],
+      tags: ["TrendContent", "FanEngagement"],
+      originalUrl: "",
+      gondolaUrl: "",
+      caseStudyUrl: ""
+    },
+    {
+      id: 28,
+      title: "Hall of Fame Classic LEDs",
+      type: "video",
+      categories: ["events","video"],
+      client: "Coaches vs. Cancer",
+      aspect: "16/9",
+      thumbnail: "assets/video/hof-led-tile.jpg",
+      media: [
+        "assets/video/hof-led-videoboard.mp4",
+        "assets/video/hof-led-strips.mp4"
+      ],
+      posters: [
+        "assets/video/hof-led-videoboard.jpg",
+        "assets/video/hof-led-strips.jpg"
+      ],
+      description: "Animated in-arena LED package for the Coaches vs. Cancer Hall of Fame Classic: the video board, then the courtside, ring and fascia boards.",
+      note: "",
+      role: "Design and animation, with concept ideas developed together with the team",
+      tools: "",
+      result: "Set to run December 18, 2026 at T-Mobile Center in Kansas City",
+      tags: ["MotionGraphics", "EventMarketing", "CauseMarketing"],
+      originalUrl: "",
+      gondolaUrl: "",
+      caseStudyUrl: ""
+    },
+    {
+      id: 29,
+      title: "Fan Festival Talent",
+      type: "carousel",
+      categories: ["photo","talent","events"],
+      client: "FIFA World Cup 26 Houston Host Committee",
+      aspect: "4/5",
+      thumbnail: "assets/photo-talent-1.jpg",
+      media: [
+        "assets/photo-talent-1.jpg", "assets/photo-talent-2.jpg", "assets/photo-talent-3.jpg",
+        "assets/photo-talent-4.jpg", "assets/photo-talent-5.jpg", "assets/photo-talent-6.jpg"
+      ],
+      description: "On stage at FIFA Fan Festival Houston: IShowSpeed, Paul Wall, Camryn Marie, Baby Bash, taiko drummers and the official mascots.",
+      note: "",
+      role: "Event photography and editing for the FIFA World Cup 26 Houston Host Committee",
+      tools: "",
+      result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
+      tags: ["EventPhotography", "TalentContent"],
+      originalUrl: "",
+      gondolaUrl: "",
+      caseStudyUrl: ""
+    },
+    {
+      id: 30,
+      title: "Fan Festival Fans",
+      type: "carousel",
+      categories: ["photo","events"],
+      client: "FIFA World Cup 26 Houston Host Committee",
+      aspect: "2/3",
+      thumbnail: "assets/photo-fans-1.jpg",
+      media: [
+        "assets/photo-fans-1.jpg", "assets/photo-fans-2.jpg", "assets/photo-fans-3.jpg", "assets/photo-fans-4.jpg",
+        "assets/photo-fans-5.jpg", "assets/photo-fans-6.jpg", "assets/photo-fans-7.jpg", "assets/photo-fans-8.jpg"
+      ],
+      description: "Fans from around the world celebrating at FIFA Fan Festival Houston during the 2026 World Cup.",
+      note: "",
+      role: "Event photography and editing for the FIFA World Cup 26 Houston Host Committee",
+      tools: "",
+      result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
+      tags: ["EventPhotography", "FanEngagement"],
+      originalUrl: "",
+      gondolaUrl: "",
+      caseStudyUrl: ""
+    },
+    {
+      id: 31,
+      title: "Fan Festival Atmosphere",
+      type: "carousel",
+      categories: ["photo","events"],
+      client: "FIFA World Cup 26 Houston Host Committee",
+      aspect: "3/2",
+      thumbnail: "assets/photo-scene-1.jpg",
+      media: [
+        "assets/photo-scene-1.jpg", "assets/photo-scene-2.jpg", "assets/photo-scene-3.jpg", "assets/photo-scene-4.jpg"
+      ],
+      description: "The FIFA Fan Festival Houston grounds by day and by night, plus the pitch inside Houston Stadium.",
+      note: "",
+      role: "Event photography and editing for the FIFA World Cup 26 Houston Host Committee",
+      tools: "",
+      result: "Part of 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms (3-person team total)",
+      tags: ["EventPhotography", "EventMarketing"],
       originalUrl: "",
       gondolaUrl: "",
       caseStudyUrl: ""
@@ -1777,14 +1978,16 @@ body::before {
     /* Led by work that reads as entertainment marketing: launch teasers,
        talent content, live events and fan engagement. */
     2, 4, 15,      // Comets Teasers, Mattress Firm x Cameron Brink, Meccha Chameleon
-    13, 27, 18,    // Fan Festival Highlights, Pixel Stretch Trend, Coaches vs. Cancer Reels
-    12, 6, 3,      // GOOOL Panorama, HTX Media Day, FIFA Fan Festival Houston
-    8, 11, 14,     // Fan Festival Venue Reels, Athlete Appearance Recap, Houston Stadium Highlights
+    13, 29, 27,    // Fan Festival Highlights, Fan Festival Talent (photos), Pixel Stretch Trend
+    18, 12, 30,    // Coaches vs. Cancer Reels, GOOOL Panorama, Fan Festival Fans (photos)
+    6, 3, 8,       // HTX Media Day, FIFA Fan Festival Houston, Fan Festival Venue Reels
+    11, 14, 31,    // C.J. Stroud × TDECU Appearance, Houston Stadium Highlights, Fan Festival Atmosphere (photos)
     16, 7, 1,      // World Cup Social Graphics, Player Spotlights, College Commitments
-    5, 10, 17,     // Coaches vs. Cancer, TDECU Member Gift, World Cup Community Impact
-    26, 22, 19,    // Website & Email Graphics, HTX Club Promos, Girls Academy Champions Cup
-    24, 20, 9,     // Masters Newsletter, Player Call-Ups, Gameday Graphics
+    5, 28, 10,     // Coaches vs. Cancer, Hall of Fame Classic LEDs, TDECU Member Gift
+    17, 26, 22,    // World Cup Community Impact, Website & Email Graphics, HTX Club Promos
+    19, 20, 9,     // Girls Academy Champions Cup, Player Call-Ups, Gameday Graphics
     25, 23, 21     // OZFC Academy Celebration, TDECU #ForTheCity, Field Maps
+    /* id 24 (Masters newsletter template) was removed on 2026-12-11 at Juan's request. */
   ];
   PROJECTS.sort((a, b) => {
     const ia = GRID_ORDER.indexOf(a.id), ib = GRID_ORDER.indexOf(b.id);
@@ -1796,13 +1999,10 @@ body::before {
   const CATEGORIES = [
     { id: 'all',       label: 'All',         icon: 'grid' },
     { id: 'video',     label: 'Video',       icon: 'film' },
-    { id: 'launches',  label: 'Launches',    icon: 'megaphone' },
-    { id: 'talent',    label: 'Talent',      icon: 'star' },
-    { id: 'events',    label: 'Live events', icon: 'ticket' },
-    { id: 'fans',      label: 'Fans',        icon: 'heart' },
-    { id: 'partners',  label: 'Partners',    icon: 'link' },
     { id: 'design',    label: 'Design',      icon: 'shapes' },
-    { id: 'decks',     label: 'Decks',       icon: 'screen' }
+    { id: 'photo',     label: 'Photography', icon: 'camera' },
+    { id: 'talent',    label: 'Talent',      icon: 'star' },
+    { id: 'events',    label: 'Live events', icon: 'ticket' }
   ];
 
   const TYPE_LABEL = {
@@ -1813,6 +2013,7 @@ body::before {
   const ICONS = {
     grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
     chat: '<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V15a2.5 2.5 0 0 1-2-2.5z"/>',
+    camera: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
     film: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',
     shapes: '<circle cx="8" cy="8" r="3.5"/><rect x="13" y="13" width="7" height="7" rx="1.2"/><path d="M16.5 4.5l3.5 6h-7z"/><path d="M4.5 19.5l6-6"/>',
     megaphone: '<path d="M4 10v4a1 1 0 0 0 1 1h2.5l7.5 4V5L7.5 9H5a1 1 0 0 0-1 1z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/><path d="M8 15v3.5"/>',
@@ -1831,6 +2032,19 @@ body::before {
     external: '<path d="M9 6h9v9M18 6L7 17"/>',
     check: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>'
   };
+
+  /* ---------- View-only artwork ----------
+     Turns off the easy ways to save images and videos: right-click "Save as",
+     long-press "Save image" on phones, and dragging pictures to the desktop.
+     Links (the resume PDF) are untouched. This can't stop screenshots or
+     someone reading the page's code, but it removes the one-tap options. */
+  const PROTECTED = 'img, video, picture, .tile, .post__media, .avatar, .post__amb, iframe';
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target.closest && e.target.closest(PROTECTED) && !e.target.closest('a[href]')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', (e) => {
+    if (e.target.closest && e.target.closest('img, video')) e.preventDefault();
+  });
 
   /* ---------- Small helpers ---------- */
   const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -2117,7 +2331,7 @@ body::before {
   /* ---------- Grid ---------- */
   function buildTile(p, i) {
     const typeLabel = TYPE_LABEL[p.type] || 'Project';
-    const a = h('a', { class: 'tile', href: '#post-' + p.id, 'aria-label': p.title + ', ' + typeLabel + '. Open project.' });
+    const a = h('a', { class: 'tile', href: '#post-' + p.id, 'aria-label': p.title + (p.client ? ', for ' + p.client : '') + ', ' + typeLabel + '. Open project.' });
 
     const fallback = () => h('span', { class: 'tile__thumb', html: placeholderArt(p, { decorative: true }) });
     if (isPlaceholder(p.thumbnail)) {
@@ -2138,7 +2352,7 @@ body::before {
     else if (count > 1) a.append(h('span', { class: 'tile__badge', html: icon('stack') }));
 
     a.append(h('span', { class: 'tile__overlay', 'aria-hidden': 'true' },
-      h('span', { class: 'tile__type', text: typeLabel }),
+      p.client ? h('span', { class: 'tile__type', text: p.client }) : null,
       h('span', { class: 'tile__title', text: p.title })
     ));
 
@@ -2172,6 +2386,10 @@ body::before {
       });
     }
 
+    /* Tile glow: the page glow takes this tile's color (COLOR LAYER) */
+    a.addEventListener('mouseenter', () => { if (mqHover.matches) tileGlow(a); });
+    a.addEventListener('mouseleave', () => tileGlow(null));
+
     const li = h('li', { class: 'grid__item', 'data-id': p.id, style: '--i:' + i }, a);
     return li;
   }
@@ -2180,8 +2398,6 @@ body::before {
     const frag = document.createDocumentFragment();
     PROJECTS.forEach((p, i) => frag.append(buildTile(p, i)));
     grid.replaceChildren(frag);
-    const stat = $('#stat-projects');
-    if (stat) stat.textContent = PROJECTS.length;
   }
 
   /* ---------- Post view: media ---------- */
@@ -2203,7 +2419,8 @@ body::before {
   }
 
   function videoFrame(p, s, label, i) {
-    const v = h('video', { controls: true, playsinline: true, loop: true, preload: 'metadata', 'aria-label': label });
+    const v = h('video', { controls: true, playsinline: true, loop: true, preload: 'metadata', 'aria-label': label,
+      controlslist: 'nodownload noplaybackrate noremoteplayback', disablepictureinpicture: true, disableremoteplayback: true });
     v.muted = true;
     const poster = (p.posters || [])[i] || (i === 0 && !s.bts && !isPlaceholder(p.thumbnail) && !isEmbed(p.thumbnail) ? p.thumbnail : '');
     if (poster) v.poster = poster;
@@ -2361,9 +2578,7 @@ body::before {
     const kids = [
       h('h2', { class: 'post__title', id: 'post-title', text: p.title }),
       p.description ? h('p', { class: 'post__desc', text: p.description }) : null,
-      p.note ? h('blockquote', { class: 'post__note' },
-        h('p', { class: 'post__note-label', text: 'In my words' }),
-        h('p', { class: 'post__note-text', text: p.note })) : null
+      p.note ? h('p', { class: 'post__desc post__note', text: p.note }) : null
     ];
 
     const facts = h('dl', { class: 'facts' }, factRow('Role', p.role), factRow('Tools', p.tools), factRow('Result', p.result, true));
@@ -2414,6 +2629,44 @@ body::before {
 
   /* Color backdrop: show the project's cover image, blurred, behind the post.
      Uses the first video cover, or the thumbnail if it is an image file. */
+  /* Tile glow (COLOR LAYER): a soft page glow in the hovered tile's main
+     color, centered on that tile. Colors are read once from the cover. */
+  const pageTint = document.body.appendChild(h('div', { class: 'page-tint', 'aria-hidden': 'true' }));
+  const tintCache = new WeakMap();
+  function tileColor(img) {
+    if (tintCache.has(img)) return tintCache.get(img);
+    let rgb = '255, 61, 127';
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 16;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, 16, 16);
+      const d = ctx.getImageData(0, 0, 16, 16).data;
+      let r = 0, g = 0, b = 0, w = 0;
+      for (let k = 0; k < d.length; k += 4) {
+        const mx = Math.max(d[k], d[k + 1], d[k + 2]), mn = Math.min(d[k], d[k + 1], d[k + 2]);
+        const wt = (mx - mn) / 255 * (mx / 255) + .02;   /* favor vivid pixels */
+        r += d[k] * wt; g += d[k + 1] * wt; b += d[k + 2] * wt; w += wt;
+      }
+      if (w) {
+        r /= w; g /= w; b /= w;
+        const mx = Math.max(r, g, b) || 1, lift = 255 / mx;   /* full brightness */
+        rgb = [r, g, b].map((v) => Math.round(Math.min(255, v * lift))).join(', ');
+      }
+    } catch (err) { /* image not readable: keep the accent */ }
+    tintCache.set(img, rgb);
+    return rgb;
+  }
+  function tileGlow(a) {
+    if (!a) { pageTint.classList.remove('is-on'); return; }
+    const img = a.querySelector('.tile__thumb');
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const r = a.getBoundingClientRect();
+    pageTint.style.setProperty('--tc', tileColor(img));
+    pageTint.style.setProperty('--tx', Math.round((r.left + r.width / 2) / innerWidth * 100) + '%');
+    pageTint.style.setProperty('--ty', Math.round((r.top + r.height / 2) / innerHeight * 100) + '%');
+    pageTint.classList.add('is-on');
+  }
+
   const ambLayers = Array.from(document.querySelectorAll('.post__amb'));
   let ambFront = 0, ambSrc = '';
   function setAmbient(p) {
@@ -2443,7 +2696,9 @@ body::before {
     $('#post-count').textContent = counter;
     $('#post-index').textContent = counter;
     $('#post-handle').textContent = handle;
-    $('#post-type').textContent = TYPE_LABEL[p.type] || 'Project';
+    /* The small line under the handle shows who the work was for. */
+    $('#post-type').textContent = p.client || '';
+    $('#post-type').hidden = !p.client;
     shell.classList.toggle('is-reel', p.type === 'reel');
     /* Optional "aspect" field ("4/5", "9/16"...) sizes the media panel. */
     const ar = String(p.aspect || '1/1').split('/').map(Number);

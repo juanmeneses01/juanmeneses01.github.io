@@ -1,7 +1,7 @@
 # Juan Meneses portfolio: project notes for Claude
 
 ## Who and what
-- Owner: Juan Meneses (@juanmeneses), Digital Marketing Coordinator at a sports marketing agency in Houston, TX. Bilingual (EN/ES), 3+ years. Audience: hiring managers for marketing roles.
+- Owner: Juan Meneses (@juanmeneses), Houston, TX. He was a Digital Marketing Coordinator at PSP (Professional Sports Partners), a sports marketing agency, and is no longer there (told Claude 2026-12-11). Every client on the site was a PSP client and none are current, so never word anything as if he still works with them. Bilingual (EN/ES), 3+ years. Audience: hiring managers for marketing roles.
 - Career target (Dec 2026): moving into entertainment marketing (film/TV first, then games and music; sports last), relocating (NYC preferred; LA, Chicago, Miami, SF also fine). The site is positioned for that: sports work framed as launches, talent content, live events and fan engagement.
 - Juan is not a developer. Explain changes in plain language, avoid jargon, and give click-by-click steps for anything he has to do himself.
 - Live site: https://juanmeneses01.github.io (GitHub Pages, repo juanmeneses01/juanmeneses01.github.io, branch main, root folder).
@@ -11,13 +11,17 @@
 ## What the site is
 - One self-contained `index.html` (inline CSS + JS, no frameworks, no build step), styled as a dark-mode social profile grid. No platform names, logos or trademarked icons.
 - Design tokens are fixed: background #0a0a0a, borders #262626, text #f5f5f5, muted #a8a8a8, single accent hot magenta #ff3d7f (was coral #ff6b4a; also set in the favicon, `.facts__row--result` tint and the PALETTES sample-art colors). System sans-serif font stack.
-- Design layer (Dec 2026, preview, not yet approved by Juan), all in one marked CSS block "DESIGN LAYER" plus `setAmbient()` in the script:
+- Design layer (Dec 2026; Juan approved it and it is live as of 2026-12-11, though he may revisit it), all in one marked CSS block "DESIGN LAYER" plus `setAmbient()` in the script:
   - film grain behind the page and a magenta/violet glow behind the header
   - a blurred, darkened copy of each post's cover fills the screen behind the open post, using posters[0] or an image thumbnail; Adobe-embed posts fall back to dark
   - frosted-glass floating controls and a sticky glass "Work" bar
   - solid fallbacks for prefers-reduced-transparency
   - heading font Unbounded Bold, chosen by Juan, stored at assets/fonts/unbounded-700-latin.woff2 (21 KB, Latin only) with its license, Unbounded-OFL.txt. It is used for the name, the stats numbers, post titles and tile hover titles; body text stays the system font.
-- Layout: profile header (avatar ring, name, handle, stats, bio, Resume + Contact links), scrollable "highlight" category filters (All, Video, Launches, Talent, Live events, Fans, Partners, Design, Decks; ids video/launches/talent/events/fans/partners/design/decks; empty ones are hidden automatically), 3-column grid, modal post view.
+- Color layer (2026-12-11, approved by Juan, with extra space added around the pill buttons). It is one marked CSS block, "COLOR LAYER", plus the `tileGlow()` / `tileColor()` lines in the script:
+  - `--grad` (magenta #ff3d7f to violet #7c4dff) on the avatar ring and the active filter ring, as a Resume gradient pill and Contact outline pill, on the "Work" underline, and on post button hover.
+  - A fixed `.page-tint` glow that takes the hovered tile's main color, centered on that tile. Desktop only; the color is read once from the cover with a canvas.
+  - Juan chose this over a light/dark device theme.
+- Layout: profile header (avatar ring, name, handle, stats, bio, Resume + Contact links), scrollable "highlight" filters, simplified 2026-12-11 to All, Video, Design, Photography, Talent, Live events (ids video/design/photo/talent/events; empty ones are hidden automatically), 3-column grid, modal post view.
 - Grid tiles are 3:4 (1080x1440, matching the current Instagram grid). Desktop hover: tile scales ~7%, others dim, overlay shows title/type; video tiles play a muted preview. Respects prefers-reduced-motion.
 - Post view: two panels on desktop, full screen on mobile. Posts whose `aspect` is wider than ~6:5 (e.g. "16/9", Facility Field Maps) automatically get a wide desktop layout: media full width, caption underneath in two columns (`.post__shell.is-wide`). All carousel slides load eagerly when a post opens.
 - The app's Browser preview pane shows index.html as a static snapshot, so carousel slides after the first can look missing there. Test with a local web server or the live site instead. Carousel (arrows, dots, swipe, keyboard), native video with sound toggle, reels shown at true 9:16, Adobe-player embeds, optional behind-the-scenes slide. Caption panel: description, Role / Tools / Result rows, clickable hashtag tags that filter the grid, optional "View original post", "Verified on Gondola" and "Read full case study" links (hidden when empty).
@@ -30,13 +34,13 @@
 - `PROFILE_PHOTO` is "assets/profile.jpg": a 640px square crop of Juan with a costumed fan at FIFA Fan Festival Houston. Juan wants both people fully in frame or neither, never one half cut off. He may swap in a headshot later.
 - Graphics: `assets/*.png` (1080px web versions downloaded from his Behance project behance.net/gallery/253922901). Videos and their cover JPGs: `assets/video/`.
 - No post uses Adobe's Behance player any more; the `CCV` constant is unused but harmless. Since 2026-12-10:
-  - Project 8 plays local files from D:\FIFA WC\FANFEST REELS: HoustonHall_v2, Club104_v2 and ReliantActivation (the giant boot). These are assumed to be the final versions; not yet confirmed by Juan.
+  - Project 8 plays local files from D:\FIFA WC\FANFEST REELS: HoustonHall_v2, Club104_v2 and ReliantActivation (the giant boot). Juan confirmed on 2026-12-11 that these are the posted versions.
   - Project 11 plays the full 29 s D:\PSP\Social\CJ Appearance Recap\CJ_Recap_v2.mp4. It is C.J. Stroud at a TDECU event. The cover is the autograph-signing frame.
 - Fan Festival photos Juan shot are in D:\FANFEST. They are sorted by date folder (623–630, 71–719, DAY 1–9) with EDITED/RAW subfolders, about 6,000 files, and are not sorted by who is in them. Talent in them includes Paul Wall and IShowSpeed. A talent photo post is on hold (Dec 2026) because some of those shots are still unedited RAW files; Juan will bring it back up.
 
 ## Current projects (by id; the grid order is set by the GRID_ORDER list just below the PROJECTS array)
-1 College Commitments Campaign (HTX Soccer) · 2 Comets 10.29 Teasers (4 reels) · 3 FIFA Fan Festival Houston · 4 Mattress Firm × Cameron Brink (season 2 "Questions with Cam" reels + link to season 1 video) · 5 Coaches vs. Cancer · 6 HTX Soccer Media Day (BTS reel) · 7 HTX Soccer Player Spotlights · 8 Fan Festival Venue Reels · 9 TDECU Gameday Graphics (UH football and basketball home openers, plus "Full Speed Ahead" for C.J. Stroud and the Texans' 2025 playoffs, made for TDECU's socials) · 10 TDECU Member Gift Activation · 11 Athlete Appearance Recap
-· 12 GOOOL Panorama Carousel · 13 Fan Festival Highlights · 14 Houston Stadium Highlights · 15 Find the Meccha Chameleon · 16 World Cup Social Graphics · 17 World Cup Community Impact · 18 Coaches vs. Cancer Reels (3 videos) · 19 Girls Academy Champions Cup · 20 Player Call-Ups & Talent IDs · 21 Facility Field Maps · 22 HTX Soccer Club Promos · 23 TDECU #ForTheCity · 24 Masters Hospitality Newsletter · 25 OZFC Academy Celebration · 26 Website & Email Graphics (wide pieces pulled out of projects 1, 19 and 23 so each post has one shape) · 27 Pixel Stretch Trend (FIFA Fan Festival, 5 slides)
+1 College Commitments Campaign (HTX Soccer) · 2 Comets 10.29 Teasers (4 reels) · 3 FIFA Fan Festival Houston · 4 Mattress Firm × Cameron Brink (season 2 "Questions with Cam" reels + link to season 1 video) · 5 Coaches vs. Cancer · 6 HTX Soccer Media Day (BTS reel) · 7 HTX Soccer Player Spotlights · 8 Fan Festival Venue Reels · 9 TDECU Gameday Graphics (UH football and basketball home openers, plus "Full Speed Ahead" for C.J. Stroud and the Texans' 2025 playoffs, made for TDECU's socials) · 10 TDECU Member Gift Activation · 11 C.J. Stroud × TDECU Appearance
+· 12 GOOOL Panorama Carousel · 13 Fan Festival Highlights · 14 Houston Stadium Highlights · 15 Find the Meccha Chameleon · 16 World Cup Social Graphics · 17 World Cup Community Impact · 18 Coaches vs. Cancer Reels (3 videos) · 19 Girls Academy Champions Cup · 20 Player Call-Ups & Talent IDs · 21 Facility Field Maps · 22 HTX Soccer Club Promos · 23 TDECU #ForTheCity · 25 OZFC Academy Celebration · 26 Website & Email Graphics (wide pieces pulled out of projects 1, 19 and 23 so each post has one shape) · 27 Pixel Stretch Trend (FIFA Fan Festival, 5 slides) · 28 Hall of Fame Classic LEDs (wide 16:9 video post, added 2026-12-11) · 29 Fan Festival Talent (photos, 4:5) · 30 Fan Festival Fans (photos, 2:3) · 31 Fan Festival Atmosphere (photos, wide 3:2)
 
 Keep each post to one image shape. Landscape pieces go in a wide post (aspect wider than ~6:5), where images are never enlarged past their real size (`object-fit: scale-down`).
 
@@ -44,20 +48,70 @@ Projects 12-25 were added 2026-12-09 from Juan's work SSD (drive D:, one folder 
 
 ## Still to do
 - Role and Result are filled in on every post (no "[Replace]" left). They use only Juan's own answers from 2026-12-10. An empty `result` hides the Result row, which is better than a placeholder. Never invent results or numbers.
-  - Juan deliberately left the low view counts off: Athlete Appearance Recap 1.2K, Coaches vs. Cancer Reels about 500 on average.
+  - Juan deliberately left the low view counts off: C.J. Stroud × TDECU Appearance 1.2K, Coaches vs. Cancer Reels about 500 on average.
   - Comets: the series had 6 posts (30.5K, 96.9K, 99K, 150K, 37.5K, 39.2K = about 453K views). The post shows the best 4 by Juan's choice, and both the description and the Result say "6-post series".
   - Possible later upgrade: engagement rate or "vs. the account's average" for the small-audience posts, but only if Juan pulls the numbers from his account analytics.
   - "Concept and design" means the idea was Juan's own. "Design, with concept ideas developed together with the team" is for posts 5, 10 and 26.
 - Resume: assets/resume.pdf is a public copy with the phone number removed (and "December, 2023" shortened to "Dec. 2023" so it fits on one line). It was exported with Word from Documents\Resume\Juan Meneses Resume 08.30.26.docx; that original still has the phone. Any future public copy must also leave the phone and home address off. Its "Portfolio" link points to https://juanmeneses01.github.io/; the original Word file still links to Behance until Juan changes it.
 - World Cup posts (3, 8, 12-17) have Role filled in, and Result filled with the team-level total from Juan's resume: 79.9M+ impressions and 1.8M+ engagements across the Host Committee's platforms, from a 3-person team. That figure is for the whole team, not per post; always label it that way. Juan confirmed the Meccha Chameleon game (15) and the Pixel Stretch Trend (27, from D:\FIFA WC\Social\pixelstretch) were his ideas, so both are credited as "Concept and design". The GOOOL panorama (12) was design only, not his idea, so its Role stays "Design". - Project 4 is now "Mattress Firm × Cameron Brink". It shows the season 2 "Questions with Cam" reels. Its Result is the season 1 video: 974K+ views, the client's most-viewed social video "at the time". Always keep "at the time": Juan says later videos have since passed it. The button links to the season 1 reel; the button text comes from the optional `originalLabel` field. Juan confirmed his role was video editing only (Premiere Pro), not the talent side. Resume figures not yet placed: Pickleball One and Houston Food Network results, which have no posts. The Contact mailto is juanmenesesrubiano@gmail.com.
 - Bio was rewritten for the entertainment pivot (Dec 2026). The "Yes, this looks like a social profile..." line was removed because it read as AI-written. Juan may still rewrite the bio in his own words.
-- Captions: the optional `note` field shows Juan's own first-person line as an "In my words" quote under the description. Since 2026-12-10, posts 2, 3, 4, 6, 12, 13, 15, 18 and 27 have one: Juan's notes, tightened by Claude with no added facts. The other posts are waiting on his lines from the worksheet.
+- Captions: the optional `note` field holds Juan's own first-person line. Since 2026-12-11 it shows as a plain second paragraph of the description; Juan found an "In my words" label odd, so it has none. Since 2026-12-10, posts 2, 3, 4, 6, 12, 13, 15, 18 and 27 have one: Juan's notes, tightened by Claude with no added facts. The other posts are waiting on his lines from the worksheet.
   - Spellings checked: "Meccha Chameleon" (the official game name) and "Aaron Wan-Bissaka".
+- Descriptions were trimmed on 2026-12-11 to one short line each (about 12–20 words, same facts) so posts can be skimmed. Juan's `note` carries the story. Keep new descriptions that short.
+- Tools: no post shows a Tools row any more (every `tools` is ""). Since 2026-12-11, Juan's tools are listed once, as small gray square-cornered tags (`.toolkit`) under the bio: Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom and Canva. Juan chose this.
+  - Left off on purpose: DaVinci Resolve (covered by Premiere Pro). Microsoft and Google office suites are assumed baseline skills, so they belong on the resume, not here. After Effects was added because post 28 backs it up. His college Spider-Man fan-film intro was left off on purpose: it followed a tutorial and uses Marvel IP. They are deliberately styled differently from the round gradient Resume/Contact buttons.
+- Sideways scrolling: `html { overflow-x: clip }`, with a `hidden` fallback for older phones, stops the wide header glow from making the page scroll sideways. Don't put overflow on `body`; that would break the sticky Work bar.
 - Caption worksheet: captions-worksheet.md in the repo root is git-ignored, so it never goes live. When Juan fills it in, tidy his lines lightly and add them to the matching descriptions.
-- Optional: add og:image and og:url meta tags now that the site has a live address.
+- Link preview: assets/preview.jpg (1200x630, made 2026-12-11) holds Juan's name, title, the site address and 6 tiles; og:url and og:image are set. To remake it, render a 1200x630 HTML card with headless Edge (msedge --headless=new --screenshot).
+- View-only artwork (2026-12-11): right-click and long-press save menus and dragging are blocked on images and videos, and videos hide their download, picture-in-picture and cast options. Links, including the resume, still work normally. Screenshots can't be stopped, and Juan knows that.
 - `assets/video/htx-media-day.mp4` in this repo is the 21 MB version; a 9.4 MB 720p version also exists. Either is fine for git (GitHub blocks files over 100 MB and the website uploader blocks over 25 MB).
 
 ## Rules of thumb
 - Keep everything in the single index.html; no external dependencies.
 - Encode new videos for web before adding them: H.264 MP4, about 1080x1920, `-movflags +faststart`, aim for under 10-15 MB each. Keep originals out of the repo.
 - After edits, check desktop and phone sizes, keyboard use, and that there are no console errors.
+
+## Project 28: Hall of Fame Classic LEDs
+- Source: D:\ACS\CVC\2026\HOF CLASSIC, with the After Effects project and 30 s renders; v2 is the latest. It has two slides:
+  - hof-led-videoboard.mp4: the 1920x1080 video board.
+  - hof-led-strips.mp4: courtside, upper ring, lower ring and lower fascia, stacked and labeled with their real sizes on a 1920x1080 dark frame. It is built with ffmpeg; the filter is in the scratchpad (stack-filter.txt).
+- The grid cover is a separate 3:4 image, hof-led-tile.jpg.
+- Role: Juan got the brief and examples, took ideas from coworkers, and did the design himself, so it reads 'Design and animation, with concept ideas developed together with the team'.
+- Result: the event hasn't happened yet ('Set to run December 18, 2026 at T-Mobile Center in Kansas City'). After the event, update it to past tense, and add photos if Juan gets any.
+- D:\811 also has static arena LED packages (AAC and Toyota Center sets). They aren't on the site yet.
+  - Juan had the scorer's table and ribbon board removed from that slide (2026-12-11).
+- The last grid row has a single tile (21 Field Maps); Juan is fine with that.
+
+
+## Photography posts 29-31 (added 2026-12-11)
+- Source: Juan's edited Lightroom exports in Desktop\Fan Fest Photos\selects\Fan Fest Photos (FanFest_JuanM_Portfolio-1..20, 2000 px long edge). The notes, sheets and recommendation files in that folder came from an earlier review pass.
+- Web copies: assets/photo-talent-1..6 (1080x1350), photo-fans-1..8 (1080x1620), photo-scene-1..4 (1600x1066), JPG q3. Each post is cropped to a single shape.
+- Talent order: IShowSpeed, Paul Wall, Camryn Marie, Baby Bash (names confirmed by Juan), taiko drummer, mascots Maple/Zayu/Clutch.
+- Role: 'Event photography and editing for the FIFA World Cup 26 Houston Host Committee'. Juan shot them at work (his agency was the Host Committee's agency of record), but he doesn't want the agency named on the post. photo-fans-1 (the Egypt fan) is cropped centered on his face (crop x=160 of 1600). Result: the World Cup team-total line, labeled as a team total.
+- Minors: the Host Committee had release coverage and posted kids on its socials, so the fan shot of a boy (photo-fans-4) is in. Export 8 (youth girls' soccer) and export 4 (stadium locker room) are left out: neither fits the three groups.
+- New 'Photography' filter (id photo, camera icon) sits between Partners and Design.
+
+## Labels, filters and stats (changed 2026-12-11, Juan approved)
+- The small line under @juanmeneses in a post now shows the client (optional client field), not the format. An empty client hides the line.
+  - The client also shows in pink above the title in the grid hover overlay (replacing the format label). Juan confirmed Houston Comets for post 2.
+  - Post 24 (Masters newsletter, an internal template for Juan's agency) was removed 2026-12-11 at Juan's request, so the grid is 30 posts = 10 full rows. Its images are still in assets/ (masters-newsletter-*.jpg), unused.
+- Stats row: 3+ Years · 8+ Brands · EN/ES Bilingual. It used to show Projects and Languages. 7 brands are visible on the site; the + covers resume-only clients such as Pickleball One and Houston Food Network.
+  - Keep World Cup team totals out of the stats row: the row has no room for the 'team total' label.
+
+## Hashtags (retagged 2026-12-11, Juan approved)
+- Hashtags show the marketing skill a post shows; the filters show what was made. Use only this set, 1-3 per post: TalentContent, FanEngagement, LaunchCampaign, BrandPartnerships, EventMarketing, CauseMarketing, ShortFormVideo, TrendContent, MotionGraphics, EventPhotography.
+- Posts 21 (Field Maps) and 26 (Website & Email Graphics) have no tags; an empty list hides the tag row.
+- Testing note: in the app's Browser pane the dialog 'close' event never fires, even for a bare test dialog, so clicking a tag closes the post without filtering there. Test tag clicks in a normal browser.
+
+## Bio (2026-12-11, Juan approved)
+- Social, video and photo for brands, talent and fans. / Work for the World Cup 26 Houston Host Committee, Mattress Firm, TDECU and more. / Looking to bring that to film, TV, games and music. / Houston-based, open to relocating (NYC or LA preferred).
+- Wording choices: 'Work for' has no tense because none of the clients are current. 'Looking to bring that to' names the target industries, because sports is technically part of entertainment. Relocation is open, with NYC/LA as the preference.
+- The meta description and og:description were updated to match. The preview image (assets/preview.jpg) still shows the title 'Digital Marketing Coordinator'.
+
+## Resume, preview card and glow (2026-12-11)
+- Resume: PSP dates are now 'May 2024 – Dec. 2026'. Technologies now reads 'Adobe Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom; Canva; Microsoft/Google Suite'.
+  - Juan's private updated copy, with his phone: Documents\Resume\Juan Meneses Resume 12.11.26.docx. The 08.30.26 original was not touched.
+  - assets/resume.pdf was re-exported from it without the phone, with 'Dec. 2023' and the Portfolio link pointing to the site.
+  - The resume is laid out with tabs and spaces and sits right at the one-page limit. To keep the PSP date right-aligned on one line: 5 tabs + 11 spaces before it. Replace only the tool names, not the 'Technologies:' label, or the label's Cambria styling spreads to the list.
+- Link preview card: the title is now 'Digital Marketer'. The tagline matches the bio, and IShowSpeed replaced the athlete-recap tile.
+- Header glow (.wrap::before): now full screen width (100vw), with gradient sizes and positions in clamp() px/vw. Before, it was a 1200px box with % gradients, which ended in a hard vertical edge on screens wider than about 1300px.
