@@ -23,15 +23,15 @@
                            the mailto: address on the "Contact" link.
   ============================================================
 -->
-<title>Juan Meneses | Digital Marketing Portfolio</title>
+<title>Juan Meneses | Digital Marketer</title>
 <meta name="description" content="Social, video and photo by Juan Meneses for brands, talent and fans, including the World Cup 26 Houston Host Committee, Mattress Firm and TDECU. Bilingual (EN/ES), Houston-based, open to relocating (NYC or LA preferred).">
 <meta name="author" content="Juan Meneses">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Juan Meneses">
-<meta property="og:title" content="Juan Meneses | Digital Marketing Portfolio">
-<meta property="og:description" content="Social, video and photo for brands, talent and fans, with the role and result behind every project.">
+<meta property="og:title" content="Juan Meneses | Digital Marketer">
+<meta property="og:description" content="Social, video and photo for brands, talent and fans, with the role behind every project.">
 <!-- Link preview card (shown when the link is pasted into messages and posts).
      The image is assets/preview.jpg, 1200x630. -->
 <meta property="og:url" content="https://juanmeneses01.github.io/">
@@ -1030,6 +1030,7 @@ body::before {
               linear-gradient(135deg, rgba(255,61,127,.55), rgba(124,77,255,.55)) border-box;
 }
 .hl[aria-pressed="true"] .hl__ring {
+  border-color: transparent; /* let the gradient show through (the base rule sets a solid accent border) */
   background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box;
 }
 /* Resume becomes a gradient pill; Contact a matching outline pill */
@@ -1263,8 +1264,8 @@ img, video {
 
        posters       Optional cover images for videos, in the same order as media
        aspect        Optional shape of the post view: "1/1" (default), "4/5", "9/16"
-       Embedded players also work in media/thumbnail: Adobe (Behance) video,
-       YouTube embed or Vimeo player links.
+       Embedded players also work in media/thumbnail: YouTube embed or
+       Vimeo player links.
 
        Any thumbnail or media path left as "" or "placeholder" shows
        generated sample artwork instead of a file.
@@ -1272,11 +1273,7 @@ img, video {
 
   const PROFILE_PHOTO = "assets/profile.jpg";
 
-  /* Graphics live in "assets", videos and their cover images in "assets/video".
-     Projects 8 and 11 still play through Adobe's embedded player (from Behance).
-     To switch one to your own file, put the MP4 in "assets/video" and replace
-     the CCV line with its path, e.g. "assets/video/athlete-recap.mp4". */
-  const CCV = "https://www-ccv.adobe.io/v1/player/ccv/";
+  /* Graphics live in "assets", videos and their cover images in "assets/video". */
 
   const PROJECTS = [
     {
@@ -2083,7 +2080,7 @@ img, video {
   /* Shown when an image path doesn't load, so a missing file is obvious. */
   const missing = (src, cls) => h('span', { class: 'missing' + (cls ? ' ' + cls : '') },
     h('b', { text: 'Image not found' }), h('span', { text: src }));
-  const isEmbed = (src) => /^https:\/\/(www-ccv\.adobe\.io\/|www\.youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\/)/i.test(String(src || ''));
+  const isEmbed = (src) => /^https:\/\/(www\.youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\/)/i.test(String(src || ''));
   const isVideoType = (p) => p.type === 'video' || p.type === 'reel';
   const safeUrl = (u) => (u && !/^\s*(javascript|data|vbscript):/i.test(u) ? String(u).trim() : '');
   const byId = (id) => PROJECTS.find((p) => String(p.id) === String(id));

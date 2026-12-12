@@ -13,7 +13,7 @@
 - Design tokens are fixed: background #0a0a0a, borders #262626, text #f5f5f5, muted #a8a8a8, single accent hot magenta #ff3d7f (was coral #ff6b4a; also set in the favicon, `.facts__row--result` tint and the PALETTES sample-art colors). System sans-serif font stack.
 - Design layer (Dec 2026; Juan approved it and it is live as of 2026-12-11, though he may revisit it), all in one marked CSS block "DESIGN LAYER" plus `setAmbient()` in the script:
   - film grain behind the page and a magenta/violet glow behind the header
-  - a blurred, darkened copy of each post's cover fills the screen behind the open post, using posters[0] or an image thumbnail; Adobe-embed posts fall back to dark
+  - a blurred, darkened copy of each post's cover fills the screen behind the open post, using posters[0] or an image thumbnail; embedded-player (YouTube/Vimeo) posts fall back to dark
   - frosted-glass floating controls and a sticky glass "Work" bar
   - solid fallbacks for prefers-reduced-transparency
   - heading font Unbounded Bold, chosen by Juan, stored at assets/fonts/unbounded-700-latin.woff2 (21 KB, Latin only) with its license, Unbounded-OFL.txt. It is used for the name, the stats numbers, post titles and tile hover titles; body text stays the system font.
@@ -24,7 +24,7 @@
 - Layout: profile header (avatar ring, name, handle, stats, bio, Resume + Contact links), scrollable "highlight" filters, simplified 2026-12-11 to All, Video, Design, Photography, Talent, Live events (ids video/design/photo/talent/events; empty ones are hidden automatically), 3-column grid, modal post view.
 - Grid tiles are 3:4 (1080x1440, matching the current Instagram grid). Desktop hover: tile scales ~7%, others dim, overlay shows title/type; video tiles play a muted preview. Respects prefers-reduced-motion.
 - Post view: two panels on desktop, full screen on mobile. Posts whose `aspect` is wider than ~6:5 (e.g. "16/9", Facility Field Maps) automatically get a wide desktop layout: media full width, caption underneath in two columns (`.post__shell.is-wide`). All carousel slides load eagerly when a post opens.
-- The app's Browser preview pane shows index.html as a static snapshot, so carousel slides after the first can look missing there. Test with a local web server or the live site instead. Carousel (arrows, dots, swipe, keyboard), native video with sound toggle, reels shown at true 9:16, Adobe-player embeds, optional behind-the-scenes slide. Caption panel: description, Role / Tools / Result rows, clickable hashtag tags that filter the grid, optional "View original post", "Verified on Gondola" and "Read full case study" links (hidden when empty).
+- The app's Browser preview pane shows index.html as a static snapshot, so carousel slides after the first can look missing there. Test with a local web server or the live site instead. Carousel (arrows, dots, swipe, keyboard), native video with sound toggle, reels shown at true 9:16, YouTube/Vimeo embeds (none used now), optional behind-the-scenes slide. Caption panel: description, Role / Tools / Result rows, clickable hashtag tags that filter the grid, optional "View original post", "Verified on Gondola" and "Read full case study" links (hidden when empty).
 - Deep links: #post-<id> opens a post. Focus is trapped in the modal and returned to the tile on close.
 - A missing image shows "Image not found" plus its path (deliberately, so broken paths are obvious).
 
@@ -33,7 +33,7 @@
 - Fields: id, title, type ("image" | "carousel" | "video" | "reel" | "deck" | "campaign"), categories, aspect (optional, e.g. "4/5", "9/16"), thumbnail, media (array), posters (optional video covers, same order as media), description, role, tools, result, tags, originalUrl, gondolaUrl, caseStudyUrl, behindTheScenes (optional).
 - `PROFILE_PHOTO` is "assets/profile.jpg": a 640px square crop of Juan with a costumed fan at FIFA Fan Festival Houston. Juan wants both people fully in frame or neither, never one half cut off. He may swap in a headshot later.
 - Graphics: `assets/*.png` (1080px web versions downloaded from his Behance project behance.net/gallery/253922901). Videos and their cover JPGs: `assets/video/`.
-- No post uses Adobe's Behance player any more; the `CCV` constant is unused but harmless. Since 2026-12-10:
+- No post uses Adobe's Behance player any more; the `CCV` constant and Adobe support were removed on 2026-12-12. Since 2026-12-10:
   - Project 8 plays local files from D:\FIFA WC\FANFEST REELS: HoustonHall_v2, Club104_v2 and ReliantActivation (the giant boot). Juan confirmed on 2026-12-11 that these are the posted versions.
   - Project 11 plays the full 29 s D:\PSP\Social\CJ Appearance Recap\CJ_Recap_v2.mp4. It is C.J. Stroud at a TDECU event. The cover is the autograph-signing frame.
 - Fan Festival photos Juan shot are in D:\FANFEST. They are sorted by date folder (623–630, 71–719, DAY 1–9) with EDITED/RAW subfolders, about 6,000 files, and are not sorted by who is in them. Talent in them includes Paul Wall and IShowSpeed. A talent photo post is on hold (Dec 2026) because some of those shots are still unedited RAW files; Juan will bring it back up.
@@ -89,12 +89,12 @@ Projects 12-25 were added 2026-12-09 from Juan's work SSD (drive D:, one folder 
 - Talent order: IShowSpeed, Paul Wall, Camryn Marie, Baby Bash (names confirmed by Juan), taiko drummer, mascots Maple/Zayu/Clutch.
 - Role: 'Event photography and editing for the FIFA World Cup 26 Houston Host Committee'. Juan shot them at work (his agency was the Host Committee's agency of record), but he doesn't want the agency named on the post. photo-fans-1 (the Egypt fan) is cropped centered on his face (crop x=160 of 1600). Result: the World Cup team-total line, labeled as a team total.
 - Minors: the Host Committee had release coverage and posted kids on its socials, so the fan shot of a boy (photo-fans-4) is in. Export 8 (youth girls' soccer) and export 4 (stadium locker room) are left out: neither fits the three groups.
-- New 'Photography' filter (id photo, camera icon) sits between Partners and Design.
+- New 'Photography' filter (id photo, camera icon) sits between Design and Talent.
 
 ## Labels, filters and stats (changed 2026-12-11, Juan approved)
 - The small line under @juanmeneses in a post now shows the client (optional client field), not the format. An empty client hides the line.
   - The client also shows in pink above the title in the grid hover overlay (replacing the format label). Juan confirmed Houston Comets for post 2.
-  - Post 24 (Masters newsletter, an internal template for Juan's agency) was removed 2026-12-11 at Juan's request, so the grid is 30 posts = 10 full rows. Its images are still in assets/ (masters-newsletter-*.jpg), unused.
+  - Post 24 (Masters newsletter, an internal template for Juan's agency) was removed 2026-12-11 at Juan's request, so the grid is 30 posts = 10 full rows. Its unused images (masters-newsletter-*.jpg) were deleted on 2026-12-12; they remain in git history.
 - Stats row: 3+ Years · 8+ Brands · EN/ES Bilingual. It used to show Projects and Languages. 7 brands are visible on the site; the + covers resume-only clients such as Pickleball One and Houston Food Network.
   - Keep World Cup team totals out of the stats row: the row has no room for the 'team total' label.
 
@@ -106,7 +106,8 @@ Projects 12-25 were added 2026-12-09 from Juan's work SSD (drive D:, one folder 
 ## Bio (2026-12-11, Juan approved)
 - Social, video and photo for brands, talent and fans. / Work for the World Cup 26 Houston Host Committee, Mattress Firm, TDECU and more. / Looking to bring that to film, TV, games and music. / Houston-based, open to relocating (NYC or LA preferred).
 - Wording choices: 'Work for' has no tense because none of the clients are current. 'Looking to bring that to' names the target industries, because sports is technically part of entertainment. Relocation is open, with NYC/LA as the preference.
-- The meta description and og:description were updated to match. The preview image (assets/preview.jpg) still shows the title 'Digital Marketing Coordinator'.
+- The meta description and og:description were updated to match. (The preview image was later remade with the title 'Digital Marketer'; see below.)
+- 2026-12-12: the page title and og:title are now 'Juan Meneses | Digital Marketer' to match the preview card. og:description now says 'with the role behind every project' (every post has a Role; 14 have no Result, so it no longer promises a result).
 
 ## Resume, preview card and glow (2026-12-11)
 - Resume: PSP dates are now 'May 2024 – Dec. 2026'. Technologies now reads 'Adobe Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom; Canva; Microsoft/Google Suite'.
