@@ -9,7 +9,10 @@
 - Backup of the pre-GitHub version: Desktop\Juan Portfolio Backup.
 
 ## What the site is
-- One self-contained `index.html` (inline CSS + JS, no frameworks, no build step), styled as a dark-mode social profile grid. No platform names, logos or trademarked icons.
+- One self-contained `index.html` (inline CSS + JS, no frameworks, no build step), styled as a dark-mode social profile grid.
+- Platform look (rule reworded by Juan's choice, 2026-12-12): the site deliberately uses the familiar social-profile layout (grid, ring filters, post pop-up). That's a shared pattern, not anyone's brand, so it's fine. Don't copy any one platform's identity: no Instagram/TikTok/etc. names, logos, icons, signature colors or fonts in the site's own design.
+  - Exception: logos are fine on links to Juan's own profiles (e.g. LinkedIn), used as that platform allows: the official logo, unaltered, in its own color or plain white/black.
+  - (The old wording, "No platform names, logos or trademarked icons", was written by an earlier Claude session, not by Juan.)
 - Design tokens are fixed: background #0a0a0a, borders #262626, text #f5f5f5, muted #a8a8a8, single accent hot magenta #ff3d7f (was coral #ff6b4a; also set in the favicon, `.facts__row--result` tint and the PALETTES sample-art colors). System sans-serif font stack.
 - Design layer (Dec 2026; Juan approved it and it is live as of 2026-12-11, though he may revisit it), all in one marked CSS block "DESIGN LAYER" plus `setAmbient()` in the script:
   - film grain behind the page and a magenta/violet glow behind the header
@@ -112,9 +115,10 @@ Projects 12-25 were added 2026-12-09 from Juan's work SSD (drive D:, one folder 
 ## Phase 2 audit fixes (2026-12-12, Juan approved)
 - All in one marked CSS block "PHASE 2" (just after the Color Layer) plus a "Contact: also copy the email address" script block.
 - Phone tiles: on touch screens (`hover: none`) every tile always shows the client (pink, one line) and the title (two lines max) on a dark fade at the bottom. Juan chose client + title over title only.
-- Resume pill: a deeper version of the gradient (#d6266a to #9a2fd6 to #6a3df0) so its white text passes 4.5:1 contrast. `--grad` itself is unchanged everywhere else.
+- Resume pill: a deeper version of the gradient (#d6266a to #9a2fd6 to #6a3df0) so its white text passes 4.5:1 contrast. `--grad` itself is unchanged everywhere else. It needs `background-origin: border-box`: without it the fill repeats under the transparent 1.5px border and leaves thin violet/pink slivers on the left/right edges (this bug was there since the Color Layer; fixed 2026-12-12).
+- Button labels: each pill's text (and its sr-only "opens in a new tab" note) sits inside one `<span>`. A loose sr-only span became its own flex item and added a 7px gap on the right of Resume and LinkedIn.
 - Contact still opens the email app, and also copies the address and shows "Email copied: ..." at the bottom of the screen, for webmail users.
-- LinkedIn button: https://www.linkedin.com/in/juanmeneses01/ (taken from his resume). Outline pill like Contact, with a plain briefcase icon, not the LinkedIn logo. On phones 420px and narrower the pills are tighter so all three fit on one row.
+- LinkedIn button: https://www.linkedin.com/in/juanmeneses01/ (taken from his resume). Outline pill like Contact, with the official LinkedIn "in" logo in plain white (currentColor, class `i--brand`, 16px instead of 18 so the solid shape balances the thin-line icons). Juan picked the white logo over a briefcase icon and the blue logo. On phones 420px and narrower the pills are tighter so all three fit on one row.
 - New 3:4 grid covers for the wide posts (made by Gemini, picked by Juan): 21 uses assets/fieldmaps-tile.jpg (the three maps stacked), 26 uses assets/web-email-tile.jpg (slider, commitment card and two email headers stacked), and 31 uses assets/photo-scene-tile.jpg (a crop of photo-scene-1 centered on the canopy). The original wide images are still the posts' media.
 - How Juan likes to work: Claude implements, Gemini handles visual design tasks, and Codex reviews, all coordinated through T3 Code delegation.
 
