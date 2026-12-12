@@ -21,7 +21,7 @@
   - `--grad` (magenta #ff3d7f to violet #7c4dff) on the avatar ring and the active filter ring, as a Resume gradient pill and Contact outline pill, on the "Work" underline, and on post button hover.
   - A fixed `.page-tint` glow that takes the hovered tile's main color, centered on that tile. Desktop only; the color is read once from the cover with a canvas.
   - Juan chose this over a light/dark device theme.
-- Layout: profile header (avatar ring, name, handle, stats, bio, Resume + Contact links), scrollable "highlight" filters, simplified 2026-12-11 to All, Video, Design, Photography, Talent, Live events (ids video/design/photo/talent/events; empty ones are hidden automatically), 3-column grid, modal post view.
+- Layout: profile header (avatar ring, name, handle, stats, bio, Resume + Contact + LinkedIn links), scrollable "highlight" filters, simplified 2026-12-11 to All, Video, Design, Photography, Talent, Live events (ids video/design/photo/talent/events; empty ones are hidden automatically), 3-column grid, modal post view.
 - Grid tiles are 3:4 (1080x1440, matching the current Instagram grid). Desktop hover: tile scales ~7%, others dim, overlay shows title/type; video tiles play a muted preview. Respects prefers-reduced-motion.
 - Post view: two panels on desktop, full screen on mobile. Posts whose `aspect` is wider than ~6:5 (e.g. "16/9", Facility Field Maps) automatically get a wide desktop layout: media full width, caption underneath in two columns (`.post__shell.is-wide`). All carousel slides load eagerly when a post opens.
 - The app's Browser preview pane shows index.html as a static snapshot, so carousel slides after the first can look missing there. Test with a local web server or the live site instead. Carousel (arrows, dots, swipe, keyboard), native video with sound toggle, reels shown at true 9:16, YouTube/Vimeo embeds (none used now), optional behind-the-scenes slide. Caption panel: description, Role / Tools / Result rows, clickable hashtag tags that filter the grid, optional "View original post", "Verified on Gondola" and "Read full case study" links (hidden when empty).
@@ -108,6 +108,15 @@ Projects 12-25 were added 2026-12-09 from Juan's work SSD (drive D:, one folder 
 - Wording choices: 'Work for' has no tense because none of the clients are current. 'Looking to bring that to' names the target industries, because sports is technically part of entertainment. Relocation is open, with NYC/LA as the preference.
 - The meta description and og:description were updated to match. (The preview image was later remade with the title 'Digital Marketer'; see below.)
 - 2026-12-12: the page title and og:title are now 'Juan Meneses | Digital Marketer' to match the preview card. og:description now says 'with the role behind every project' (every post has a Role; 14 have no Result, so it no longer promises a result).
+
+## Phase 2 audit fixes (2026-12-12, Juan approved)
+- All in one marked CSS block "PHASE 2" (just after the Color Layer) plus a "Contact: also copy the email address" script block.
+- Phone tiles: on touch screens (`hover: none`) every tile always shows the client (pink, one line) and the title (two lines max) on a dark fade at the bottom. Juan chose client + title over title only.
+- Resume pill: a deeper version of the gradient (#d6266a to #9a2fd6 to #6a3df0) so its white text passes 4.5:1 contrast. `--grad` itself is unchanged everywhere else.
+- Contact still opens the email app, and also copies the address and shows "Email copied: ..." at the bottom of the screen, for webmail users.
+- LinkedIn button: https://www.linkedin.com/in/juanmeneses01/ (taken from his resume). Outline pill like Contact, with a plain briefcase icon, not the LinkedIn logo. On phones 420px and narrower the pills are tighter so all three fit on one row.
+- New 3:4 grid covers for the wide posts (made by Gemini, picked by Juan): 21 uses assets/fieldmaps-tile.jpg (the three maps stacked), 26 uses assets/web-email-tile.jpg (slider, commitment card and two email headers stacked), and 31 uses assets/photo-scene-tile.jpg (a crop of photo-scene-1 centered on the canopy). The original wide images are still the posts' media.
+- How Juan likes to work: Claude implements, Gemini handles visual design tasks, and Codex reviews, all coordinated through T3 Code delegation.
 
 ## Resume, preview card and glow (2026-12-11)
 - Resume: PSP dates are now 'May 2024 – Dec. 2026'. Technologies now reads 'Adobe Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom; Canva; Microsoft/Google Suite'.

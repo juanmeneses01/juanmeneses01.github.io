@@ -1093,6 +1093,68 @@ body::before {
 .page-tint.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .page-tint { transition: opacity .2s linear; } }
 
+/* ==========================================================================
+   PHASE 2 (2026-12-12): phone tile captions, readable Resume button,
+   "email copied" note for the Contact button.
+   ========================================================================== */
+/* Touch screens have no hover, so the title and client always show on tiles */
+@media (hover: none) {
+  .tile__overlay {
+    opacity: 1;
+    gap: 1px;
+    padding: 8px 8px 7px;
+    background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.6) 30%, rgba(10,10,10,0) 55%);
+  }
+  .tile__type { font-size: 10px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+  .art__title { opacity: 0; }
+}
+@media (hover: none) and (min-width: 700px) {
+  .tile__overlay { padding: 12px 12px 10px; }
+  .tile__type { font-size: 12px; }
+  .tile__title { font-size: 14px; }
+}
+/* Resume pill: a slightly deeper take on --grad so white text passes 4.5:1 at every stop */
+.bio__links a:first-child { background: linear-gradient(135deg, #d6266a 0%, #9a2fd6 55%, #6a3df0 100%); }
+/* Small note at the bottom of the screen ("Email copied: ...") */
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 50;
+  width: fit-content;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(23, 23, 23, .94);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+  color: var(--text);
+  font-size: 13.5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .toast { transform: none; } }
+/* Narrow phones: tighter pills so Resume, Contact and LinkedIn fit on one row */
+@media (max-width: 420px) {
+  .bio__links { gap: 8px; }
+  .bio__links a { padding: 0 12px 0 10px; gap: 6px; }
+}
+
 /* ---------- View-only artwork: no long-press save menu or dragging ---------- */
 img, video {
   -webkit-touch-callout: none;
@@ -1154,7 +1216,7 @@ img, video {
       </ul>
 
       <p class="bio__links">
-        <!-- EDIT: resume path and contact email. -->
+        <!-- EDIT: resume path, contact email and LinkedIn address. -->
         <a href="assets/resume.pdf" target="_blank" rel="noopener">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
           Resume<span class="sr-only"> (PDF, opens in a new tab)</span>
@@ -1162,6 +1224,10 @@ img, video {
         <a href="mailto:juanmenesesrubiano@gmail.com">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>
           Contact
+        </a>
+        <a href="https://www.linkedin.com/in/juanmeneses01/" target="_blank" rel="noopener noreferrer">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></svg>
+          LinkedIn<span class="sr-only"> (opens in a new tab)</span>
         </a>
       </p>
     </div>
@@ -1754,7 +1820,7 @@ img, video {
       categories: ["design"],
       client: "HTX Soccer",
       aspect: "16/9",
-      thumbnail: "assets/fieldmap-bear-branch.jpg",
+      thumbnail: "assets/fieldmaps-tile.jpg",
       media: [
         "assets/fieldmap-bear-branch.jpg",
         "assets/fieldmap-falcon-wingpark.jpg",
@@ -1838,7 +1904,7 @@ img, video {
       categories: ["design"],
       client: "HTX Soccer · TDECU",
       aspect: "16/10",
-      thumbnail: "assets/ga-cup-web-slider.jpg",
+      thumbnail: "assets/web-email-tile.jpg",
       media: [
         "assets/ga-cup-web-slider.jpg",
         "assets/commitments-4.png",
@@ -1953,7 +2019,7 @@ img, video {
       categories: ["photo","events"],
       client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "3/2",
-      thumbnail: "assets/photo-scene-1.jpg",
+      thumbnail: "assets/photo-scene-tile.jpg",
       media: [
         "assets/photo-scene-1.jpg", "assets/photo-scene-2.jpg", "assets/photo-scene-3.jpg", "assets/photo-scene-4.jpg"
       ],
@@ -2042,6 +2108,38 @@ img, video {
   document.addEventListener('dragstart', (e) => {
     if (e.target.closest && e.target.closest('img, video')) e.preventDefault();
   });
+
+  /* ---------- Contact: also copy the email address ----------
+     The Contact link still opens the visitor's email app. Visitors who use
+     webmail (no email app set up) get the address copied and shown in a
+     small note at the bottom of the screen. */
+  (function () {
+    const link = document.querySelector('.bio__links a[href^="mailto:"]');
+    if (!link) return;
+    const email = link.getAttribute('href').replace(/^mailto:/i, '').split('?')[0];
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    let hideTimer = 0, clearTimer = 0;
+    const show = (msg) => {
+      clearTimeout(hideTimer); clearTimeout(clearTimer);
+      toast.textContent = msg;
+      toast.classList.add('is-on');
+      hideTimer = setTimeout(() => {
+        toast.classList.remove('is-on');
+        clearTimer = setTimeout(() => { toast.textContent = ''; }, 300);
+      }, 5000);
+    };
+    link.addEventListener('click', () => {
+      const copied = () => show('Email copied: ' + email);
+      const shown = () => show('Email: ' + email);
+      try {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(copied, shown);
+        else shown();
+      } catch (err) { shown(); }
+    });
+  })();
 
   /* ---------- Small helpers ---------- */
   const $ = (sel, scope) => (scope || document).querySelector(sel);
