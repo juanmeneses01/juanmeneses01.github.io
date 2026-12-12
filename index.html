@@ -24,7 +24,7 @@
   ============================================================
 -->
 <title>Juan Meneses | Digital Marketer</title>
-<meta name="description" content="Social, video and photo by Juan Meneses for brands, talent and fans, including the World Cup 26 Houston Host Committee, Mattress Firm and TDECU. Bilingual (EN/ES), Houston-based, open to relocating (NYC or LA preferred).">
+<meta name="description" content="Social, video and photo by Juan Meneses for brands, talent and fans, including the World Cup 26 Houston Host Committee, Mattress Firm and TDECU. Bilingual (EN/ES), Houston-based, open to relocating (NYC preferred).">
 <meta name="author" content="Juan Meneses">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
@@ -1132,6 +1132,18 @@ body::before {
    match their visible size and spacing. */
 .bio__links .i { position: relative; top: 1px; }
 .bio__links .i--brand { width: 14px; height: 14px; margin: 0 2px; }
+/* Location line: a quieter gray "profile detail" with a line pin. Gray, not pink,
+   because pink marks things to act on. 14px so it fits one line on phones; if a
+   very narrow screen wraps it, the second line lines up under the text. */
+.bio p.bio__loc {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bio__loc .i { width: 15px; height: 15px; margin-top: 3px; }
 /* Small note at the bottom of the screen ("Email copied: ...") */
 .toast {
   position: fixed;
@@ -1212,7 +1224,7 @@ img, video {
       <p>Social, video and photo for brands, talent and fans.</p>
       <p>Work for the World Cup 26 Houston Host Committee, Mattress Firm, TDECU and more.</p>
       <p>Looking to bring that to film, TV, games and music.</p>
-      <p>Houston-based, open to relocating (NYC or LA preferred).</p>
+      <p class="bio__loc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Houston &middot; Open to relocating (NYC preferred)</span></p>
 
       <!-- EDIT: the tools you use. Add or remove an <li> to change the list. -->
       <ul class="toolkit" aria-label="Tools">

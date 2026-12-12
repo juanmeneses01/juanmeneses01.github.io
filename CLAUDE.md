@@ -2,7 +2,7 @@
 
 ## Who and what
 - Owner: Juan Meneses (@juanmeneses), Houston, TX. He was a Digital Marketing Coordinator at PSP (Professional Sports Partners), a sports marketing agency, and is no longer there (told Claude 2026-12-11). Every client on the site was a PSP client and none are current, so never word anything as if he still works with them. Bilingual (EN/ES), 3+ years. Audience: hiring managers for marketing roles.
-- Career target (Dec 2026): moving into entertainment marketing (film/TV first, then games and music; sports last), relocating (NYC preferred; LA, Chicago, Miami, SF also fine). The site is positioned for that: sports work framed as launches, talent content, live events and fan engagement.
+- Career target (Dec 2026): moving into entertainment marketing (film/TV first, then games and music; sports last), relocating (NYC strongly preferred; open to anywhere. LA is not a personal preference, only a place with many entertainment jobs). The site is positioned for that: sports work framed as launches, talent content, live events and fan engagement.
 - Juan is not a developer. Explain changes in plain language, avoid jargon, and give click-by-click steps for anything he has to do himself.
 - Live site: https://juanmeneses01.github.io (GitHub Pages, repo juanmeneses01/juanmeneses01.github.io, branch main, root folder).
 - Publishing workflow: Juan commits and pushes with the GitHub Desktop app. Pages redeploys 1-2 minutes after a push.
@@ -107,8 +107,9 @@ Projects 12-25 were added 2026-12-09 from Juan's work SSD (drive D:, one folder 
 - Testing note: in the app's Browser pane the dialog 'close' event never fires, even for a bare test dialog, so clicking a tag closes the post without filtering there. Test tag clicks in a normal browser.
 
 ## Bio (2026-12-11, Juan approved)
-- Social, video and photo for brands, talent and fans. / Work for the World Cup 26 Houston Host Committee, Mattress Firm, TDECU and more. / Looking to bring that to film, TV, games and music. / Houston-based, open to relocating (NYC or LA preferred).
-- Wording choices: 'Work for' has no tense because none of the clients are current. 'Looking to bring that to' names the target industries, because sports is technically part of entertainment. Relocation is open, with NYC/LA as the preference.
+- Social, video and photo for brands, talent and fans. / Work for the World Cup 26 Houston Host Committee, Mattress Firm, TDECU and more. / Looking to bring that to film, TV, games and music. / [pin] Houston · Open to relocating (NYC preferred)
+- Wording choices: 'Work for' has no tense because none of the clients are current. 'Looking to bring that to' names the target industries, because sports is technically part of entertainment. Relocation is open, with NYC as the clear preference.
+- Location line (2026-12-12, Juan chose it): `.bio__loc` in the PHASE 2 CSS block, 14px gray (--muted) with a thin-line pin, so it reads as a profile detail and fits one line on phones down to 360px. Gray, not pink, because pink marks things to act on (Juan agreed). LA was dropped: Juan doesn't actually prefer LA, he had only listed it for its entertainment jobs; NYC is where he'd "move in a heartbeat". The meta description was changed to match ('NYC preferred').
 - The meta description and og:description were updated to match. (The preview image was later remade with the title 'Digital Marketer'; see below.)
 - 2026-12-12: the page title and og:title are now 'Juan Meneses | Digital Marketer' to match the preview card. og:description now says 'with the role behind every project' (every post has a Role; 14 have no Result, so it no longer promises a result).
 
