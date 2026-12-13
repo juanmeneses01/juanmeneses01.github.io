@@ -2373,6 +2373,7 @@ img, video {
       const img = new Image();
       img.alt = face.getAttribute('data-alt') || '';
       img.decoding = 'async';
+      img.fetchPriority = 'high';   /* above the fold: load before the grid covers */
       img.addEventListener('load', () => face.append(img));
       img.src = PROFILE_PHOTO;
     });
@@ -2472,7 +2473,10 @@ img, video {
       a.append(h('span', { class: 'tile__embed', 'aria-hidden': 'true' },
         h('iframe', { src: p.thumbnail, title: p.title + ' preview', loading: 'lazy', tabindex: '-1', allow: 'autoplay; fullscreen' })));
     } else {
-      const img = h('img', { class: 'tile__thumb', src: thumbSrc(p.thumbnail), alt: '', loading: 'lazy', decoding: 'async' });
+      /* The first two rows load first; on slow phones all covers otherwise start
+         together and share the bandwidth, so the visible row arrived last. */
+      const first = i < 6;
+      const img = h('img', { class: 'tile__thumb', src: thumbSrc(p.thumbnail), alt: '', loading: first ? 'eager' : 'lazy', fetchpriority: first ? 'high' : 'low', decoding: 'async' });
       img.addEventListener('error', function onError() {
         if (!img.dataset.full) { img.dataset.full = '1'; img.src = p.thumbnail; return; }   /* no small copy: use the full cover */
         img.removeEventListener('error', onError);
@@ -2715,15 +2719,15 @@ img, video {
     );
   }
 
-  /* Runs fn once the page has stopped scrolling (a few still frames), or after 1.5 s. */
-  function whenScrollStops(fn) {
-    let lastY = -1, still = 0;
+  /* Runs fn once el's top has reached the top of the screen (2 frames in a row),
+     or after 1.5 s (e.g. the visitor grabbed the page mid-scroll). Waiting for the
+     target, not for "no movement", because a busy page can look still mid-scroll. */
+  function whenAtTop(el, fn) {
+    let hits = 0;
     const end = performance.now() + 1500;
     (function check() {
-      const y = window.scrollY;
-      still = y === lastY ? still + 1 : 0;
-      lastY = y;
-      if (still >= 4 || performance.now() > end) fn();
+      hits = Math.abs(el.getBoundingClientRect().top) < 2 ? hits + 1 : 0;
+      if (hits >= 2 || performance.now() > end) fn();
       else requestAnimationFrame(check);
     })();
   }
@@ -2755,7 +2759,7 @@ img, video {
             const work = $('#work');
             if (Math.abs(work.getBoundingClientRect().top) < 2) { filter(); return; }
             work.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-            whenScrollStops(filter);
+            whenAtTop(work, filter);
           });
         });
         ul.append(h('li', null, b));
