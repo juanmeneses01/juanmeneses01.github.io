@@ -1149,6 +1149,9 @@ body::before {
 .bio p { text-wrap: pretty; }
 /* Footer: the AI-workflow credit can wrap; "Back to top" never breaks apart */
 .site-footer a { flex: none; white-space: nowrap; }
+/* Work is always at least one screen tall, so a short filtered grid can still sit
+   at the top of the screen and the page never has to snap shorter while scrolled. */
+#work { min-height: 100vh; }
 /* Small note at the bottom of the screen ("Email copied: ...") */
 .toast {
   position: fixed;
@@ -2414,9 +2417,7 @@ img, video {
   }
 
   let filterToken = 0;
-  /* onDone (optional) runs once the grid has its new size, so a scroll that
-     follows doesn't fight the page getting shorter. */
-  function applyFilter(next, onDone) {
+  function applyFilter(next) {
     state.filter = next;
     const token = ++filterToken;
     hlList.querySelectorAll('.hl').forEach((b) => {
@@ -2435,7 +2436,6 @@ img, video {
       const before = new Map(items.map((li) => [li, li.hidden ? null : li.getBoundingClientRect()]));
       items.forEach((li) => { cancelAll(li); li.hidden = !keep(li); });
       updateStatus();
-      if (onDone) onDone();
       if (reduced()) return;
       items.forEach((li) => {
         if (li.hidden) return;
@@ -2715,6 +2715,19 @@ img, video {
     );
   }
 
+  /* Runs fn once the page has stopped scrolling (a few still frames), or after 1.5 s. */
+  function whenScrollStops(fn) {
+    let lastY = -1, still = 0;
+    const end = performance.now() + 1500;
+    (function check() {
+      const y = window.scrollY;
+      still = y === lastY ? still + 1 : 0;
+      lastY = y;
+      if (still >= 4 || performance.now() > end) fn();
+      else requestAnimationFrame(check);
+    })();
+  }
+
   function renderPanel(p) {
     const kids = [
       h('h2', { class: 'post__title', id: 'post-title', text: p.title }),
@@ -2731,11 +2744,18 @@ img, video {
         const b = h('button', { class: 'tag', type: 'button', text: '#' + tag, 'aria-label': 'Show all projects tagged ' + tag });
         b.addEventListener('click', () => {
           closePost(() => {
-            applyFilter({ kind: 'tag', value: tag }, () => {
-              $('#work').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-            });
-            clearBtn.hidden = false;
-            clearBtn.focus({ preventScroll: true });
+            /* Scroll up to Work first, while the page is still full length, then
+               filter in place. Filtering first made the page shrink under a
+               far-down scroll position, which iPhones showed as a jump. */
+            const filter = () => {
+              applyFilter({ kind: 'tag', value: tag });
+              clearBtn.hidden = false;
+              clearBtn.focus({ preventScroll: true });
+            };
+            const work = $('#work');
+            if (Math.abs(work.getBoundingClientRect().top) < 2) { filter(); return; }
+            work.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+            whenScrollStops(filter);
           });
         });
         ul.append(h('li', null, b));
