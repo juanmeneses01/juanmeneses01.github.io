@@ -2880,9 +2880,25 @@ img, video {
     return p ? p.id : null;
   };
 
+  /* Scroll restoration: going back when a post closes makes the browser put the
+     page back where it was, which cancelled the scroll to the Work section after
+     a hashtag tap (Safari does it ~0.2 s late, after the grid has changed).
+     Browsers keep this setting per history entry and use the one of the entry
+     they go back TO, so it is switched off on the page's own entry before the
+     post's entry is added, and switched back on a moment after the post closes.
+     The page can't scroll while a post is open, so nothing is lost. */
+  let restoreTimer = 0;
+  function setRestoration(mode) {
+    try { if ('scrollRestoration' in window.history) window.history.scrollRestoration = mode; } catch (err) { /* ignore */ }
+  }
+
   function setHash(id, mode) {
     try {
-      if (mode === 'push') window.history.pushState({ jmPost: true }, '', '#post-' + id);
+      if (mode === 'push') {
+        window.clearTimeout(restoreTimer);
+        setRestoration('manual');
+        window.history.pushState({ jmPost: true }, '', '#post-' + id);
+      }
       else window.history.replaceState(window.history.state, '', '#post-' + id);
     } catch (err) { /* history is unavailable in some sandboxed previews */ }
   }
@@ -2891,10 +2907,7 @@ img, video {
   function clearHash() {
     try {
       if (window.history.state && window.history.state.jmPost) {
-        /* Going back makes the browser restore an old scroll position, which
-           cancelled the scroll to the Work section after a hashtag click.
-           The page can't scroll while a post is open, so nothing is lost. */
-        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        setRestoration('manual');
         window.history.back();
         return true;
       }
@@ -2964,18 +2977,22 @@ img, video {
         window.removeEventListener('popstate', go);
         requestAnimationFrame(finish);
       };
-      /* Turn scroll restoration back on only after the history step has
-         really happened (even if it was slower than the fallback below). */
+      /* Turn scroll restoration back on well after the history step has
+         really happened (Safari restores late; see setRestoration). */
       const restore = () => {
         window.removeEventListener('popstate', restore);
-        window.setTimeout(() => { try { window.history.scrollRestoration = 'auto'; } catch (err) { /* ignore */ } }, 0);
+        window.clearTimeout(restoreTimer);
+        restoreTimer = window.setTimeout(() => setRestoration('auto'), 1500);
       };
       window.addEventListener('popstate', go);
       window.addEventListener('popstate', restore);
       window.setTimeout(go, 500);
-      window.setTimeout(restore, 5000);
+      window.clearTimeout(restoreTimer);
+      restoreTimer = window.setTimeout(restore, 5000);
     } else {
       finish();
+      window.clearTimeout(restoreTimer);
+      restoreTimer = window.setTimeout(() => setRestoration('auto'), 1500);
     }
   });
 
