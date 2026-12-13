@@ -1243,15 +1243,15 @@ img, video {
 
       <p class="bio__links">
         <!-- EDIT: resume path, contact email and LinkedIn address. -->
-        <a href="assets/resume.pdf" target="_blank" rel="noopener">
+        <a href="assets/resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="click-resume" data-goatcounter-title="Resume opened">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
           <span>Resume<span class="sr-only"> (PDF, opens in a new tab)</span></span>
         </a>
-        <a href="mailto:juanmenesesrubiano@gmail.com">
+        <a href="mailto:juanmenesesrubiano@gmail.com" data-goatcounter-click="click-contact" data-goatcounter-title="Contact clicked">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>
           <span>Contact</span>
         </a>
-        <a href="https://www.linkedin.com/in/juanmeneses01/" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.linkedin.com/in/juanmeneses01/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="click-linkedin" data-goatcounter-title="LinkedIn opened">
           <svg class="i i--brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.892v4.784zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
         </a>
@@ -2414,7 +2414,9 @@ img, video {
   }
 
   let filterToken = 0;
-  function applyFilter(next) {
+  /* onDone (optional) runs once the grid has its new size, so a scroll that
+     follows doesn't fight the page getting shorter. */
+  function applyFilter(next, onDone) {
     state.filter = next;
     const token = ++filterToken;
     hlList.querySelectorAll('.hl').forEach((b) => {
@@ -2433,6 +2435,7 @@ img, video {
       const before = new Map(items.map((li) => [li, li.hidden ? null : li.getBoundingClientRect()]));
       items.forEach((li) => { cancelAll(li); li.hidden = !keep(li); });
       updateStatus();
+      if (onDone) onDone();
       if (reduced()) return;
       items.forEach((li) => {
         if (li.hidden) return;
@@ -2728,10 +2731,10 @@ img, video {
         const b = h('button', { class: 'tag', type: 'button', text: '#' + tag, 'aria-label': 'Show all projects tagged ' + tag });
         b.addEventListener('click', () => {
           closePost(() => {
-            applyFilter({ kind: 'tag', value: tag });
+            applyFilter({ kind: 'tag', value: tag }, () => {
+              $('#work').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+            });
             clearBtn.hidden = false;
-            const work = $('#work');
-            work.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
             clearBtn.focus({ preventScroll: true });
           });
         });
@@ -2824,6 +2827,20 @@ img, video {
     ambFront = 1 - ambFront;
   }
 
+  /* Visitor stats (GoatCounter, see the end of the page): count each post viewed.
+     Views before the stats script has loaded (e.g. a shared #post- link) wait in a queue. */
+  const statsQueue = [];
+  const statsReady = () => !!(window.goatcounter && window.goatcounter.count);
+  window.statsFlush = () => {
+    while (statsQueue.length && statsReady()) {
+      try { window.goatcounter.count(statsQueue.shift()); } catch (err) { /* stats are optional */ }
+    }
+  };
+  function track(path, title) {
+    statsQueue.push({ path: path, title: title, event: true });
+    window.statsFlush();
+  }
+
   function renderPost(p) {
     state.current = p.id;
     const hadFocusInside = shell.contains(document.activeElement);
@@ -2850,6 +2867,7 @@ img, video {
     renderMedia(p);
     renderPanel(p);
     $('#post-live').textContent = p.title + ', ' + (TYPE_LABEL[p.type] || 'project') + ', ' + pos + ' of ' + list.length;
+    track('post-' + p.id, p.title);
     if (hadFocusInside || !dialog.contains(document.activeElement)) closeBtn.focus({ preventScroll: true });
   }
 
@@ -2869,11 +2887,20 @@ img, video {
     } catch (err) { /* history is unavailable in some sandboxed previews */ }
   }
 
+  /* Returns true when it went back in history (that finishes a moment later). */
   function clearHash() {
     try {
-      if (window.history.state && window.history.state.jmPost) window.history.back();
-      else window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (window.history.state && window.history.state.jmPost) {
+        /* Going back makes the browser restore an old scroll position, which
+           cancelled the scroll to the Work section after a hashtag click.
+           The page can't scroll while a post is open, so nothing is lost. */
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        window.history.back();
+        return true;
+      }
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
     } catch (err) { /* ignore */ }
+    return false;
   }
 
   function openPost(id, opts) {
@@ -2922,11 +2949,34 @@ img, video {
     root.classList.remove('is-locked');
     const id = state.current;
     state.current = null;
-    if (hashId() != null) clearHash();
     const after = state.afterClose;
     state.afterClose = null;
-    if (after) after(); else focusTile(id);
-    state.trigger = null;
+    const finish = () => {
+      if (after) after(); else focusTile(id);
+      state.trigger = null;
+    };
+    if (hashId() != null && clearHash()) {
+      /* Wait for the history step to finish, then scroll or refocus. */
+      let done = false;
+      const go = () => {
+        if (done) return;
+        done = true;
+        window.removeEventListener('popstate', go);
+        requestAnimationFrame(finish);
+      };
+      /* Turn scroll restoration back on only after the history step has
+         really happened (even if it was slower than the fallback below). */
+      const restore = () => {
+        window.removeEventListener('popstate', restore);
+        window.setTimeout(() => { try { window.history.scrollRestoration = 'auto'; } catch (err) { /* ignore */ } }, 0);
+      };
+      window.addEventListener('popstate', go);
+      window.addEventListener('popstate', restore);
+      window.setTimeout(go, 500);
+      window.setTimeout(restore, 5000);
+    } else {
+      finish();
+    }
   });
 
   function syncFromHash() {
@@ -3000,5 +3050,8 @@ img, video {
   window.setTimeout(() => grid.classList.remove('is-intro'), 1500);
 })();
 </script>
+<!-- Visitor stats: GoatCounter (private to Juan). No cookies; IP addresses are not stored
+     (used only briefly to group visits). Dashboard: https://juanmeneses.goatcounter.com -->
+<script data-goatcounter="https://juanmeneses.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="window.statsFlush && window.statsFlush()"></script>
 </body>
 </html>
