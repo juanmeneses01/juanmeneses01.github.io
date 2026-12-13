@@ -1144,6 +1144,9 @@ body::before {
   font-size: 14px;
 }
 .bio__loc .i { width: 15px; height: 15px; margin-top: 3px; }
+/* PHASE 3: avoid a single word alone on the last line of a bio line (Chrome/Samsung
+   support this; other browsers simply ignore it) */
+.bio p { text-wrap: pretty; }
 /* Footer: the AI-workflow credit can wrap; "Back to top" never breaks apart */
 .site-footer a { flex: none; white-space: nowrap; }
 /* Small note at the bottom of the screen ("Email copied: ...") */
@@ -1372,11 +1375,11 @@ img, video {
       categories: ["talent","design"],
       client: "HTX Soccer",
       aspect: "4/5",
-      thumbnail: "assets/commitments-1.png",
+      thumbnail: "assets/commitments-1.jpg",
       media: [
-        "assets/commitments-1.png",
-        "assets/commitments-2.png",
-        "assets/commitments-3.png"
+        "assets/commitments-1.jpg",
+        "assets/commitments-2.jpg",
+        "assets/commitments-3.jpg"
       ],
       description: "A black-and-gold campaign for HTX Soccer celebrating 800+ college commitments, from club milestones to individual signings.",
       role: "Concept and design: took the club's ask to celebrate 800+ college commitments and built the campaign from there",
@@ -1423,12 +1426,12 @@ img, video {
       categories: ["events","design"],
       client: "FIFA World Cup 26 Houston Host Committee",
       aspect: "4/5",
-      thumbnail: "assets/fanfest-2.png",
+      thumbnail: "assets/fanfest-2.jpg",
       media: [
-        "assets/fanfest-1.png",
-        "assets/fanfest-2.png",
-        "assets/fanfest-3.png",
-        "assets/fanfest-4.png"
+        "assets/fanfest-1.jpg",
+        "assets/fanfest-2.jpg",
+        "assets/fanfest-3.jpg",
+        "assets/fanfest-4.jpg"
       ],
       description: "FIFA Fan Festival Houston graphics: final-match details, the one-month run, a Bun B bracket post and a DR Congo welcome.",
       note: "Working on the World Cup in Houston was a dream come true. It really hit me at the DR Congo team hotel, capturing their arrival face to face with players like Aaron Wan-Bissaka.",
@@ -1473,13 +1476,13 @@ img, video {
       categories: ["design"],
       client: "Coaches vs. Cancer",
       aspect: "4/5",
-      thumbnail: "assets/coaches-1.png",
+      thumbnail: "assets/coaches-1.jpg",
       media: [
-        "assets/coaches-1.png",
-        "assets/coaches-2.png",
-        "assets/coaches-3.png",
-        "assets/coaches-4.png",
-        "assets/coaches-5.png"
+        "assets/coaches-1.jpg",
+        "assets/coaches-2.jpg",
+        "assets/coaches-3.jpg",
+        "assets/coaches-4.jpg",
+        "assets/coaches-5.jpg"
       ],
       description: "American Cancer Society Coaches vs. Cancer graphics: a tournament good-luck post and a custom school-sneaker series.",
       role: "Design, with concept ideas developed together with the team",
@@ -1520,12 +1523,12 @@ img, video {
       categories: ["talent","design"],
       client: "HTX Soccer",
       aspect: "4/5",
-      thumbnail: "assets/spotlights-1.png",
+      thumbnail: "assets/spotlights-1.jpg",
       media: [
-        "assets/spotlights-1.png",
-        "assets/spotlights-2.png",
-        "assets/spotlights-3.png",
-        "assets/spotlights-4.png"
+        "assets/spotlights-1.jpg",
+        "assets/spotlights-2.jpg",
+        "assets/spotlights-3.jpg",
+        "assets/spotlights-4.jpg"
       ],
       description: "HTX Soccer athlete announcements, including a U-17 Women's National Team call-up, plus a camp registration post.",
       role: "Concept and design",
@@ -1569,11 +1572,11 @@ img, video {
       categories: ["design"],
       client: "TDECU",
       aspect: "4/5",
-      thumbnail: "assets/gameday-1.png",
+      thumbnail: "assets/gameday-1.jpg",
       media: [
-        "assets/gameday-1.png",
-        "assets/gameday-2.png",
-        "assets/gameday-3.png"
+        "assets/gameday-1.jpg",
+        "assets/gameday-2.jpg",
+        "assets/gameday-3.jpg"
       ],
       description: "TDECU gameday graphics: UH football and basketball home openers, and \"Full Speed Ahead\" for C.J. Stroud and the Texans' 2025 playoffs.",
       role: "Concept and design",
@@ -1591,10 +1594,10 @@ img, video {
       categories: ["events","design"],
       client: "TDECU",
       aspect: "9/16",
-      thumbnail: "assets/tdecu-1.png",
+      thumbnail: "assets/tdecu-1.jpg",
       media: [
-        "assets/tdecu-1.png",
-        "assets/tdecu-2.png"
+        "assets/tdecu-1.jpg",
+        "assets/tdecu-2.jpg"
       ],
       description: "TDECU member gift giveaways at Cougars and Texans home games, showing members exactly where and when to pick up.",
       role: "Design, with concept ideas developed together with the team",
@@ -2203,6 +2206,13 @@ img, video {
     h('b', { text: 'Image not found' }), h('span', { text: src }));
   const isEmbed = (src) => /^https:\/\/(www\.youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\/)/i.test(String(src || ''));
   const isVideoType = (p) => p.type === 'video' || p.type === 'reel';
+  /* PHASE 3 (speed): the grid uses small copies of each cover from assets/thumbs/
+     (600x800, same name as the thumbnail, .jpg), and the desktop hover preview
+     plays a short silent clip from assets/video/previews/ (same name as the video).
+     If a small copy is missing, the tile quietly falls back to the full file. */
+  const baseName = (src) => String(src).split(/[?#]/)[0].split('/').pop().replace(/\.[^.]+$/, '');
+  const thumbSrc = (src) => 'assets/thumbs/' + baseName(src) + '.jpg';
+  const previewSrc = (src) => 'assets/video/previews/' + baseName(src) + '.mp4';
   const safeUrl = (u) => (u && !/^\s*(javascript|data|vbscript):/i.test(u) ? String(u).trim() : '');
   const byId = (id) => PROJECTS.find((p) => String(p.id) === String(id));
   const pad = (n) => String(n).padStart(2, '0');
@@ -2459,8 +2469,12 @@ img, video {
       a.append(h('span', { class: 'tile__embed', 'aria-hidden': 'true' },
         h('iframe', { src: p.thumbnail, title: p.title + ' preview', loading: 'lazy', tabindex: '-1', allow: 'autoplay; fullscreen' })));
     } else {
-      const img = h('img', { class: 'tile__thumb', src: p.thumbnail, alt: '', loading: 'lazy', decoding: 'async' });
-      img.addEventListener('error', () => img.replaceWith(missing(p.thumbnail)), { once: true });
+      const img = h('img', { class: 'tile__thumb', src: thumbSrc(p.thumbnail), alt: '', loading: 'lazy', decoding: 'async' });
+      img.addEventListener('error', function onError() {
+        if (!img.dataset.full) { img.dataset.full = '1'; img.src = p.thumbnail; return; }   /* no small copy: use the full cover */
+        img.removeEventListener('error', onError);
+        img.replaceWith(missing(p.thumbnail));
+      });
       a.append(img);
     }
 
@@ -2490,7 +2504,13 @@ img, video {
           v = h('video', { class: 'tile__preview', loop: true, playsinline: true, preload: 'auto', 'aria-hidden': 'true', tabindex: '-1' });
           v.muted = true;
           v.addEventListener('playing', () => v.classList.add('is-playing'));
-          v.src = clip;
+          v.addEventListener('error', () => {   /* no short preview clip: fall back to the full video */
+            if (v.dataset.full) return;
+            v.dataset.full = '1';
+            v.src = clip;
+            if (a.matches(':hover')) { const p2 = v.play(); if (p2 && p2.catch) p2.catch(() => {}); }
+          });
+          v.src = previewSrc(clip);
           a.insertBefore(v, a.querySelector('.tile__badge'));
         }
         const pr = v.play();
