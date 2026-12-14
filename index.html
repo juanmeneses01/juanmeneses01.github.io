@@ -2719,15 +2719,18 @@ img, video {
     );
   }
 
-  /* Runs fn once el's top has reached the top of the screen (2 frames in a row),
-     or after 1.5 s (e.g. the visitor grabbed the page mid-scroll). Waiting for the
-     target, not for "no movement", because a busy page can look still mid-scroll. */
+  /* Runs fn once el's top has reached the top of the screen (2 frames in a row).
+     Waiting for the target, not for "no movement", because a busy page can look
+     still mid-scroll. If it hasn't arrived after 1.5 s (e.g. the visitor grabbed
+     the page mid-scroll), jump there first, so the filter never shrinks the page
+     under a far-down scroll position. */
   function whenAtTop(el, fn) {
     let hits = 0;
     const end = performance.now() + 1500;
     (function check() {
       hits = Math.abs(el.getBoundingClientRect().top) < 2 ? hits + 1 : 0;
-      if (hits >= 2 || performance.now() > end) fn();
+      if (hits >= 2) fn();
+      else if (performance.now() > end) { el.scrollIntoView({ behavior: 'auto', block: 'start' }); fn(); }
       else requestAnimationFrame(check);
     })();
   }
@@ -3087,6 +3090,10 @@ img, video {
   updateStatus();
   window.addEventListener('popstate', syncFromHash);
   window.addEventListener('hashchange', syncFromHash);
+  /* A reloaded post address may still carry the "manual" setting from the visit
+     before; this entry should restore normally. Closing the post still goes back
+     to the page's own entry, which keeps its own setting. */
+  setRestoration('auto');
   syncFromHash();
   window.setTimeout(() => grid.classList.remove('is-intro'), 1500);
 })();
